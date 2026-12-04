@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import AccessibleIcon from "@/components/ui/AccessibleIcon";
 import {
   BarChart3,
@@ -31,6 +30,11 @@ import {
   SiVuedotjs,
   SiGo,
 } from "react-icons/si";
+import {
+  CountUpValue,
+  LightSweepSurface,
+  PopIn,
+} from "@/components/ui/MotionPrimitives";
 
 interface Skill {
   name: string;
@@ -57,19 +61,19 @@ const skillCategories: Array<{
     key: "backend",
     label: "Backend / API",
     icon: Server,
-    skills: ["Node.js", "Express.js", "Django", "REST APIs", "GraphQL", "WebSockets"],
+    skills: ["Node.js", "NestJS", "Express.js", "Django", "REST APIs", "GraphQL", "WebSockets"],
   },
   {
     key: "frontend",
-    label: "Frontend",
+    label: "Frontend / Mobile",
     icon: Layers,
-    skills: ["React.js", "Next.js", "Vue.js", "Tailwind CSS"],
+    skills: ["React.js", "React Native", "Next.js", "Vue.js", "Tailwind CSS"],
   },
   {
     key: "data",
     label: "Data stores",
     icon: Database,
-    skills: ["PostgreSQL", "MongoDB", "Redis", "ChromaDB", "DynamoDB", "OpenSearch", "MySQL"],
+    skills: ["PostgreSQL", "PostGIS", "MongoDB", "Redis", "ChromaDB", "DynamoDB", "OpenSearch", "MySQL"],
   },
   {
     key: "cloud",
@@ -85,7 +89,6 @@ const skillCategories: Array<{
   },
 ];
 
-/** Official brand icons where available; Lucide icons keep the rest visually consistent. */
 const skillIconMap: Record<string, React.ElementType> = {
   Python: SiPython,
   TypeScript: SiTypescript,
@@ -94,16 +97,19 @@ const skillIconMap: Record<string, React.ElementType> = {
   Java: Code2,
   "C/C++": Code2,
   "React.js": SiReact,
+  "React Native": SiReact,
   "Next.js": SiNextdotjs,
   "Vue.js": SiVuedotjs,
   "Tailwind CSS": SiTailwindcss,
   "Node.js": SiNodedotjs,
+  NestJS: Server,
   "Express.js": Server,
   Django: SiDjango,
   "REST APIs": Code2,
   GraphQL: MessageSquare,
   WebSockets: MessageSquare,
   PostgreSQL: SiPostgresql,
+  PostGIS: SiPostgresql,
   MongoDB: SiMongodb,
   Redis: Database,
   ChromaDB: Database,
@@ -124,7 +130,6 @@ const skillIconMap: Record<string, React.ElementType> = {
   "Multi-Agent Systems": Users,
   NLP: BookOpen,
   Git: SiGit,
-  // legacy aliases
   REST: Code2,
   "RAG Pipelines": BookOpen,
   "LLMs integration": Eye,
@@ -144,55 +149,54 @@ export default function SkillsSection({ skills }: SkillsSectionProps) {
     <div className="space-y-8">
       <div className="border-b border-border pb-5">
         <div className="mb-2 flex items-center gap-3">
-          <span className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-primary">Technical toolkit — Instrumentation</span>
+          <span className="font-mono text-[0.68rem] uppercase tracking-[0.13em] text-primary">
+            Technical arsenal — Chakra disciplines
+          </span>
           <span className="h-px flex-1 max-w-16 bg-border" aria-hidden="true" />
         </div>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <h3 className="font-display text-balance text-[1.7rem] font-semibold tracking-[-0.02em] text-foreground md:text-[2rem]">
             The tools behind the work.
           </h3>
-          <p className="max-w-sm font-mono text-[0.72rem] leading-relaxed tracking-[0.01em] text-muted-foreground sm:text-right">
+          <p className="max-w-sm text-sm leading-[1.65] text-muted-foreground sm:text-right">
             Product interfaces → distributed services → cloud → applied AI. One ledger.
           </p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {categorized.map((category, categoryIndex) => (
-          <motion.div
-            key={category.key}
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ delay: categoryIndex * 0.05, duration: 0.4 }}
-            className="border border-border bg-card p-4"
-          >
-            <div className="mb-4 flex items-center gap-2.5 border-b border-border/60 pb-3">
-              <div className="flex h-7 w-7 items-center justify-center border border-border bg-muted/30 text-primary">
-                <AccessibleIcon icon={category.icon} className="h-3.5 w-3.5" />
-              </div>
-              <h4 className="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-foreground">{category.label}</h4>
-              <span className="ml-auto font-mono text-[0.6rem] text-muted-foreground">{category.matched.length.toString().padStart(2, "0")}</span>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {category.matched.map((skill, skillIndex) => {
-                const Icon = skillIconMap[skill.name] || Code2;
-                return (
-                  <motion.span
-                    key={skill.name}
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: categoryIndex * 0.05 + skillIndex * 0.02 }}
-                    className="inline-flex items-center gap-1 border border-border bg-muted/15 px-1.5 py-1 font-mono text-[0.66rem] font-medium tracking-[0.02em] text-muted-foreground"
-                  >
-                    <AccessibleIcon icon={Icon} className="h-3 w-3 text-primary/60" />
-                    <span translate="no">{skill.name}</span>
-                  </motion.span>
-                );
-              })}
-            </div>
-          </motion.div>
+        {categorized.map((category, catIdx) => (
+          <PopIn key={category.key} delay={catIdx * 0.05} className="h-full">
+            <LightSweepSurface className="h-full">
+              <article className="skill-panel overshoot-hover h-full border border-border bg-card p-4 transition-colors hover:border-primary/40">
+                <div className="mb-4 flex items-center gap-2.5 border-b border-border/60 pb-3">
+                  <div className="flex h-7 w-7 items-center justify-center border border-border bg-muted/30 text-primary">
+                    <AccessibleIcon icon={category.icon} className="h-3.5 w-3.5" />
+                  </div>
+                  <h4 className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-foreground">
+                    {category.label}
+                  </h4>
+                  <span className="ml-auto font-mono text-[0.68rem] text-primary">
+                    <CountUpValue value={category.matched.length.toString().padStart(2, "0")} duration={700} />
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {category.matched.map((skill) => {
+                    const Icon = skillIconMap[skill.name] || Code2;
+                    return (
+                      <span
+                        key={skill.name}
+                        className="overshoot-hover inline-flex min-h-8 items-center gap-1.5 border border-border bg-muted/15 px-2 py-1 font-mono text-[0.68rem] font-medium tracking-[0.02em] text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                      >
+                        <AccessibleIcon icon={Icon} className="h-3 w-3 text-primary/70" />
+                        <span translate="no">{skill.name}</span>
+                      </span>
+                    );
+                  })}
+                </div>
+              </article>
+            </LightSweepSurface>
+          </PopIn>
         ))}
       </div>
     </div>

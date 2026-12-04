@@ -1,21 +1,9 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, fireEvent, act } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
 import HeroSection from "@/components/sections/HeroSection";
 
-/**
- * Seam: HeroSection's retrieval trace card — what a visitor sees when they
- * ask the trace a question.
- */
-describe("hero retrieval trace — seam: ask the trace a question", () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
-  const renderTrace = () =>
+describe("hero — visitor-facing portfolio actions", () => {
+  const renderHero = () =>
     render(
       <HeroSection
         name="Md. Salman Hossan Prottoy"
@@ -27,24 +15,31 @@ describe("hero retrieval trace — seam: ask the trace a question", () => {
       />
     );
 
-  const ask = (question: string) => {
-    fireEvent.change(screen.getByLabelText(/ask the retrieval trace/i), {
-      target: { value: question },
-    });
-    act(() => {
-      vi.advanceTimersByTime(3000);
-    });
-  };
-
-  it("answers a custom question with a grounded portfolio entry", () => {
-    renderTrace();
-    ask("what vector database does the RAG platform use?");
-    expect(screen.getByText(/document ingestion → ChromaDB vector search/)).toBeInTheDocument();
+  it("shows the portfolio owner and engineering roles", () => {
+    renderHero();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/MD\. SALMAN\s*HOSSAN PROTTOY/);
+    expect(screen.getByText("AI Engineer")).toBeInTheDocument();
+    expect(screen.getByText("Full-Stack Software Engineer")).toBeInTheDocument();
   });
 
-  it("shows an explicit fallback for out-of-domain questions instead of silence", () => {
-    renderTrace();
-    ask("what is your coffee order?");
-    expect(screen.getByText(/can't answer|not in the index|try asking/i)).toBeInTheDocument();
+  it("offers work, resume, and contact actions", () => {
+    renderHero();
+    expect(screen.getByRole("link", { name: /explore the work/i })).toHaveAttribute(
+      "href",
+      "#projects"
+    );
+    expect(screen.getByRole("link", { name: /resume/i })).toHaveAttribute("href", "/api/resume");
+    expect(screen.getByRole("link", { name: /let's talk/i })).toHaveAttribute(
+      "href",
+      "mailto:salman.prottoy@gmail.com"
+    );
+  });
+
+  it("renders the interactive XAI & RAG Live Trace panel", () => {
+    renderHero();
+    expect(screen.getByText(/XAI × RAG Live Trace/i)).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /RAG stack/i })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /XAI thesis/i })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /Go & AWS/i })).toBeInTheDocument();
   });
 });

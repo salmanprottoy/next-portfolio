@@ -1,17 +1,17 @@
 export const themeColors = {
   light: {
-    background: "#E7ECEF",
-    surface: "#F4F6F7",
-    foreground: "#0F1E24",
-    primary: "#0E6B5E",
-    accent: "#FF4D1A",
+    background: "#F3F0E9",
+    surface: "#FCFBF8",
+    foreground: "#151A28",
+    primary: "#0A5885",
+    accent: "#AB370D",
   },
   dark: {
-    background: "#0B1215",
-    surface: "#141C1F",
-    foreground: "#E7ECEF",
-    primary: "#2DD4BF",
-    accent: "#FF6B35",
+    background: "#0D0F17",
+    surface: "#151923",
+    foreground: "#F2EDE4",
+    primary: "#20C2F3",
+    accent: "#F9802F",
   },
 } as const;
 

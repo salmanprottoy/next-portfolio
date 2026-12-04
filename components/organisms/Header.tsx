@@ -7,14 +7,11 @@ import Link from "next/link";
 import { resume, siteConfig } from "@/app/data/Data";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import AccessibleIcon from "@/components/ui/AccessibleIcon";
+import useReducedMotionPreference from "@/hooks/useReducedMotionPreference";
 
 const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
   { label: "Work", href: "#projects" },
-  { label: "Education", href: "#education" },
-  { label: "Awards", href: "#awards" },
-  { label: "Toolkit", href: "#toolkit" },
+  { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -26,6 +23,7 @@ export default function Header() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const siteHeaderRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotionPreference();
 
   useEffect(() => {
     let frame = 0;
@@ -76,7 +74,6 @@ export default function Header() {
   useEffect(() => {
     const closeForSkipLink = () => setMobileMenuOpen(false);
     document.addEventListener("portfolio:skip-to-content", closeForSkipLink);
-
     return () => document.removeEventListener("portfolio:skip-to-content", closeForSkipLink);
   }, []);
 
@@ -103,7 +100,6 @@ export default function Header() {
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
-
     const menu = mobileMenuRef.current;
     if (!menu) return;
 
@@ -117,12 +113,10 @@ export default function Header() {
         closeMobileMenu(true);
         return;
       }
-
       if (event.key !== "Tab") return;
 
       const focusableElements = getFocusableElements();
       if (!focusableElements.length) return;
-
       const firstElement = focusableElements[0];
       const lastElement = focusableElements[focusableElements.length - 1];
       if (!menu.contains(document.activeElement)) {
@@ -151,16 +145,16 @@ export default function Header() {
   return (
     <>
       <motion.header
-        initial={{ y: -80, opacity: 0 }}
+        initial={prefersReducedMotion ? false : { y: -14, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, ease: "easeOut" }}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.4, type: "spring", stiffness: 260, damping: 22 }}
         ref={siteHeaderRef}
         className={`site-header fixed left-0 right-0 top-0 z-50 ${scrolled ? "is-scrolled" : ""}`}
       >
-        <div className="mx-auto max-w-[90rem] px-4 md:px-8">
-          <div className="glass-strong relative flex items-center justify-between px-3 py-2.5 md:px-5">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+          <div className="glass-strong relative flex items-center justify-between px-3 py-2 md:px-4">
             <div
-              className="absolute left-0 top-0 h-0.5 origin-left bg-primary transition-transform duration-150"
+              className="absolute left-0 top-0 h-[2px] origin-left bg-gradient-to-r from-primary via-accent to-[hsl(var(--ki-gold))] transition-transform duration-150"
               style={{ transform: `scaleX(${scrollProgress / 100})`, width: "100%" }}
               aria-hidden="true"
             />
@@ -170,7 +164,7 @@ export default function Header() {
                 ref={menuButtonRef}
                 type="button"
                 onClick={() => setMobileMenuOpen((open) => !open)}
-                className="focus-ring touch-target rounded-none p-2 text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-foreground lg:hidden"
+                className="focus-ring touch-target rounded-none p-2 text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-foreground sm:hidden"
                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-menu"
@@ -179,17 +173,12 @@ export default function Header() {
                 <AccessibleIcon icon={mobileMenuOpen ? X : Menu} className="h-5 w-5" />
               </button>
 
-              <a href="#hero" className="focus-ring group inline-flex items-center gap-2">
-                <span className="brand-mark">
-                  {siteConfig.shortName}
-                </span>
-                <span className="hidden font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted-foreground sm:block">
-                  Personal archive / 2026
-                </span>
+              <a href="#hero" className="focus-ring group inline-flex items-center" aria-label="Home">
+                <span className="brand-mark overshoot-hover">{siteConfig.shortName}</span>
               </a>
             </div>
 
-            <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary navigation">
+            <nav className="hidden items-center gap-1 sm:flex" aria-label="Primary navigation">
               {navLinks.map((link) => {
                 const section = link.href.slice(1);
                 const active = activeSection === section;
@@ -198,10 +187,17 @@ export default function Header() {
                     key={link.href}
                     href={link.href}
                     aria-current={active ? "location" : undefined}
-                    className={`focus-ring nav-link ${active ? "is-active" : ""}`}
+                    className={`focus-ring nav-link relative ${active ? "is-active" : ""}`}
                   >
+                    {active && prefersReducedMotion === false && (
+                      <motion.span
+                        layoutId="nav-overshoot-pill"
+                        className="absolute inset-x-1 inset-y-1.5 -z-0 border border-primary/40 bg-primary/10"
+                        transition={{ type: "spring", stiffness: 360, damping: 18 }}
+                        aria-hidden="true"
+                      />
+                    )}
                     <span className="relative z-10">{link.label}</span>
-
                   </a>
                 );
               })}
@@ -212,7 +208,7 @@ export default function Header() {
                 href={resume.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="focus-ring hidden h-11 min-h-11 items-center gap-1.5 border border-primary/35 bg-primary/10 px-3 text-xs font-semibold text-primary transition-colors hover:border-primary/60 hover:bg-primary/20 sm:flex"
+                className="focus-ring hidden h-11 min-h-11 items-center gap-1.5 border border-primary/35 bg-primary/10 px-3.5 text-xs font-semibold text-primary transition-colors hover:border-primary/60 hover:bg-primary/20 sm:flex"
               >
                 <AccessibleIcon icon={FileText} className="h-3.5 w-3.5" />
                 {resume.text}
@@ -227,12 +223,12 @@ export default function Header() {
         {mobileMenuOpen && (
           <motion.div
             ref={mobileMenuRef}
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 340, damping: 24 }}
             id="mobile-menu"
-            className="site-mobile-menu glass-strong fixed left-4 right-4 z-40 p-4 lg:hidden"
+            className="site-mobile-menu glass-strong fixed left-4 right-4 z-40 p-4 sm:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
@@ -264,6 +260,16 @@ export default function Header() {
                   </a>
                 );
               })}
+              <Link
+                href={resume.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => closeMobileMenu()}
+                className="focus-ring mt-2 flex items-center gap-2 border border-primary/35 bg-primary/10 px-4 py-3 text-sm font-semibold text-primary"
+              >
+                <AccessibleIcon icon={FileText} className="h-4 w-4" />
+                {resume.text}
+              </Link>
             </nav>
           </motion.div>
         )}

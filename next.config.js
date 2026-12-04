@@ -3,6 +3,9 @@ const nextConfig = {
   // Enable React Strict Mode for better development experience
   reactStrictMode: true,
 
+  // Keep tracing scoped to this repo when parent directories contain lockfiles.
+  outputFileTracingRoot: __dirname,
+
   // Enable standalone output for Docker
   output: "standalone",
 
@@ -24,35 +27,6 @@ const nextConfig = {
   // Performance optimizations — tree-shake heavy deps, reduce JS parse cost
   experimental: {
     optimizePackageImports: ["framer-motion", "lucide-react", "react-icons"],
-  },
-
-  // Webpack optimizations
-  webpack: (config, { dev, isServer }) => {
-    // Optimize bundle size
-    if (!dev && !isServer) {
-      config.optimization.splitChunks = {
-        chunks: "all",
-        cacheGroups: {
-          vendor: {
-            test: /[\\/]node_modules[\\/]/,
-            name: "vendors",
-            chunks: "all",
-          },
-        },
-      };
-    }
-
-    // Handle client-side fallbacks
-    if (!isServer) {
-      config.resolve.fallback = {
-        ...config.resolve.fallback,
-        fs: false,
-        net: false,
-        tls: false,
-      };
-    }
-
-    return config;
   },
 
   // Environment-specific configurations

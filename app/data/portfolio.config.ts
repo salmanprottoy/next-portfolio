@@ -34,12 +34,12 @@ export const heroConfig = {
   eyebrow: "AI Engineer · Full-Stack Software Engineer",
   titleA: "AI Engineer",
   titleB: "Full-Stack Software Engineer",
-  location: "Jyväskylä, Finland · +358 44 955 0788",
+  location: "Jyväskylä, Finland",
   intro:
-    "Software Engineer with 4+ years building production full-stack, backend, and AI-enabled systems end-to-end — including a production RAG platform with document ingestion, multi-LLM retrieval, vector search, caching, and Docker-based deployment. MSc Artificial Intelligence at University of Jyväskylä.",
+    "I build production AI and full-stack systems end to end—from RAG retrieval and multi-agent workflows to zero-downtime data platforms—using TypeScript, Python, Go, React, and AWS.",
   availabilityText: "Open to AI & Full-Stack opportunities",
-  ctaContactText: "Let's talk",
-  ctaScrollText: "Explore the work",
+  ctaContactText: "Contact me",
+  ctaScrollText: "View selected work",
 };
 
 // ─── Impact Signals ────────────────────────────────────────────
@@ -97,7 +97,7 @@ export const socialMedia = [
   {
     name: "insta",
     label: "Instagram",
-    link: "https://instagram.com/salman.prottoy/",
+    link: "https://www.instagram.com/salman_prottoy/",
   },
   {
     name: "youtube",
@@ -127,44 +127,52 @@ export const Experience = [
     jobTitle: "Software Engineer",
     company: "Brand Cloud Inc. · Tokyo, Japan (Remote)",
     date: "Sep 2023 — Jun 2026",
+    summary:
+      "Shipped production AI tools and full-stack client products (LangChain + ChromaDB RAG platform, Stripe billing, booking), led zero-downtime CMS-to-RDS PostgreSQL migration, deployed AWS EC2/Nginx with DevSecOps CI/CD, and led sprint planning for a team of 5.",
+    highlights: ["LangChain & ChromaDB RAG", "Zero-downtime RDS migration", "Next.js & Stripe", "Team of 5 · AWS EC2"],
     bullets: [
-      "Built a production RAG application with document ingestion, multi-LLM integration, retrieval, vector search, caching, and Docker-based deployment.",
-      "Developed and maintained full-stack applications using TypeScript, React, and Next.js across 3+ major projects, with production deployment on Vercel and measurable increase in user satisfaction scores.",
-      "Migrated CMS data storage to PostgreSQL on Amazon RDS with zero downtime, improving reliability and simplifying production data management.",
-      "Selected tickets each sprint, assigned tasks to a team of 5 engineers, and improved sprint delivery times; conducted 100+ code and screen reviews, maintaining high code quality and reducing bugs.",
-      "Automated GitHub-based CI/CD pipelines and improved software delivery workflows using DevSecOps practices.",
-      "Mentored 2–3 junior engineers and contributed to coding standards, architecture discussions, and code reviews.",
+      "Built web apps and AI tools for client products that let people ask questions about their own documents, using TypeScript, React, Next.js, and LLMs.",
+      "Built a production RAG platform with LangChain, covering document ingestion, vector-search retrieval on ChromaDB, multi-LLM integration, and response caching in Redis, packaged in Docker.",
+      "Shipped full-stack features including Stripe subscription billing and booking in TypeScript, React, Next.js, and Tailwind CSS deployed to Vercel.",
+      "Migrated CMS data to PostgreSQL on Amazon RDS with zero downtime and deployed services on AWS EC2 with Nginx and DevSecOps GitHub CI/CD.",
+      "Led sprint planning for a team of five engineers, mentored junior engineers, and conducted code and architecture reviews.",
     ],
   },
   {
     jobTitle: "Junior Software Engineer",
     company: "W3 Engineers Limited · Dhaka, Bangladesh",
     date: "May 2022 — Aug 2023",
+    summary:
+      "Built REST & GraphQL APIs and async AWS SQS data pipelines in Go and Node.js for a multi-tenant travel platform powering 30+ sites; migrated backend services from Django to Go to cut latency and integrated Amazon EFS.",
+    highlights: ["Go & Node.js APIs", "Django → Go migration", "AWS SQS pipelines", "30+ multi-tenant sites"],
     bullets: [
-      "Designed and developed scalable, robust REST and GraphQL APIs using Go and Node.js, contributing to ~40% of API endpoints across a multi-tenant travel platform covering 30+ domains.",
-      "Contributed to migrating backend services from Django to Go, improving API performance and reducing response latency.",
-      "Developed, maintained, and optimized multiple cron jobs for data processing and updates, using parallel processing techniques to boost efficiency.",
-      "Built data pipelines integrating multiple external providers into a unified schema, using Amazon SQS for asynchronous workloads on AWS.",
-      "Developed migration scripts and integrated Elastic File System (EFS) for data storage, facilitating seamless database transitions and enhancing file access speed.",
+      "Built backend APIs and data pipelines in Go and Node.js for a multi-tenant travel platform running dozens of websites.",
+      "Moved backend services from Django to Go as part of a team migration, improving API performance and lowering response latency.",
+      "Built asynchronous data pipelines on AWS with Amazon SQS pulling external providers into one unified schema.",
+      "Integrated Amazon EFS file storage on AWS EC2 and wrote database migration scripts.",
     ],
   },
   {
     jobTitle: "Software Engineer Intern",
     company: "W3 Engineers Limited · Dhaka, Bangladesh",
     date: "Nov 2021 — May 2022",
+    summary:
+      "Built reusable Vue.js frontend features for an enterprise network-monitoring application and developed REST APIs with Go/Beego and PostgreSQL.",
+    highlights: ["Vue.js", "Go / Beego", "PostgreSQL"],
     bullets: [
-      "Designed reusable, scalable Vue.js components for an enterprise network-monitoring application, powering ~35% of the frontend.",
-      "Improved application performance and reliability through regular performance testing and bottleneck identification.",
-      "Introduced Vue.js, Flask, and Beego; built REST APIs with Beego, Swagger UI, and PostgreSQL, web scraping with Flask and MySQL, and data visualization with Chart.js, Vuex, and InfluxDB.",
+      "Developed Vue.js frontend features for an enterprise network-monitoring application.",
+      "Built REST APIs with Beego, Swagger UI, and PostgreSQL.",
     ],
   },
   {
     jobTitle: "Undergraduate Teaching Assistant",
     company: "American International University-Bangladesh · Dhaka, Bangladesh",
     date: "May 2021 — Aug 2021",
+    summary:
+      "Supported ~80 students in the Web Technologies course through lab guidance, grading, and instructional materials.",
+    highlights: ["Web Technologies", "Mentoring (~80 students)"],
     bullets: [
-      "Provided academic support in the Web Technologies course for ~80 students; collaborated on lesson planning, instructional materials, and student progress reporting.",
-      "Assisted with grading, lab guidance, and individual student support.",
+      "Provided academic support in Web Technologies for ~80 students.",
     ],
   },
 ];
@@ -176,7 +184,7 @@ export const Educations = [
     exam: "MSc Artificial Intelligence",
     year: "Aug 2025 — Jun 2027 (Expected)",
     detail:
-      "Agent Technologies for Developers · Deep-Learning for Cognitive Computing · SOA and Cloud Computing · Collective Intelligence and Agent Technology · Semantic Technologies",
+      "MSc Thesis (in progress): Explainable AI (XAI) · Agent Technologies · Deep-Learning for Cognitive Computing · SOA and Cloud Computing · Semantic Technologies",
   },
   {
     institution: "American International University-Bangladesh · Dhaka, Bangladesh",
@@ -223,16 +231,19 @@ export const Skills = [
   { name: "Java", icon: "java" },
   { name: "C/C++", icon: "cplusplus" },
   { name: "React.js", icon: "react" },
+  { name: "React Native", icon: "react" },
   { name: "Next.js", icon: "nextdotjs" },
   { name: "Vue.js", icon: "vuedotjs" },
   { name: "Tailwind CSS", icon: "tailwindcss" },
   { name: "Node.js", icon: "nodedotjs" },
+  { name: "NestJS", icon: "nestjs" },
   { name: "Express.js", icon: "express" },
   { name: "Django", icon: "django" },
   { name: "REST APIs", icon: "rest" },
   { name: "GraphQL", icon: "graphql" },
   { name: "WebSockets", icon: "websocket" },
   { name: "PostgreSQL", icon: "postgresql" },
+  { name: "PostGIS", icon: "postgresql" },
   { name: "MongoDB", icon: "mongodb" },
   { name: "Redis", icon: "redis" },
   { name: "ChromaDB", icon: "chromadb" },

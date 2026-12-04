@@ -5,64 +5,66 @@
 @layer base {
   :root {
     color-scheme: light;
-    --background: 200 14% 92%;
-    --background-deep: 200 12% 88%;
-    --foreground: 203 43% 10%;
-    --card: 0 0% 100%;
-    --card-foreground: 203 43% 10%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 203 43% 10%;
-    --primary: 171 77% 24%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 200 10% 86%;
-    --secondary-foreground: 203 43% 10%;
-    --muted: 200 10% 86%;
-    --muted-foreground: 203 12% 34%;
-    --accent: 14 100% 38%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 200 10% 80%;
-    --input: 200 10% 80%;
-    --ring: 171 77% 24%;
-    --radius: 0.15rem;
-    --chart-1: 171 77% 24%;
-    --chart-2: 14 100% 38%;
-    --chart-3: 203 43% 10%;
-    --chart-4: 203 12% 52%;
-    --chart-5: 38 92% 50%;
-    --glass-bg: rgba(255, 255, 255, 0.72);
-    --glass-border: rgba(15, 30, 36, 0.12);
-    --glass-shadow: 0 8px 32px rgba(15, 30, 36, 0.06);
-    --glow-primary: rgba(14, 107, 94, 0.14);
+    --background: 40 24% 94%;
+    --background-deep: 40 20% 89%;
+    --foreground: 224 30% 12%;
+    --card: 40 33% 98%;
+    --card-foreground: 224 30% 12%;
+    --popover: 40 33% 98%;
+    --popover-foreground: 224 30% 12%;
+    --primary: 202 86% 28%;
+    --primary-foreground: 40 33% 98%;
+    --secondary: 40 18% 86%;
+    --secondary-foreground: 224 30% 12%;
+    --muted: 40 16% 88%;
+    --muted-foreground: 222 18% 34%;
+    --accent: 16 86% 36%;
+    --accent-foreground: 40 33% 98%;
+    --ki-gold: 43 90% 45%;
+    --destructive: 0 74% 42%;
+    --destructive-foreground: 40 33% 98%;
+    --border: 38 16% 78%;
+    --input: 38 16% 78%;
+    --ring: 202 86% 28%;
+    --radius: 0.125rem;
+    --chart-1: 202 86% 28%;
+    --chart-2: 16 86% 36%;
+    --chart-3: 224 30% 12%;
+    --chart-4: 222 18% 48%;
+    --chart-5: 43 90% 45%;
+    --glass-bg: rgba(252, 251, 248, 0.88);
+    --glass-border: rgba(21, 26, 40, 0.12);
+    --glass-shadow: 0 8px 28px rgba(21, 26, 40, 0.06);
+    --glow-primary: rgba(10, 88, 133, 0.14);
   }
 
   .dark {
     color-scheme: dark;
-    --background: 197 18% 6%;
-    --background-deep: 196 18% 8%;
-    --foreground: 200 14% 92%;
-    --card: 196 15% 10%;
-    --card-foreground: 200 14% 92%;
-    --popover: 196 15% 10%;
-    --popover-foreground: 200 14% 92%;
-    --primary: 173 80% 51%;
-    --primary-foreground: 197 18% 6%;
-    --secondary: 196 12% 16%;
-    --secondary-foreground: 200 14% 92%;
-    --muted: 196 12% 16%;
-    --muted-foreground: 200 8% 62%;
-    --accent: 16 100% 60%;
-    --accent-foreground: 197 18% 6%;
-    --destructive: 0 62% 32%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 196 10% 22%;
-    --input: 196 10% 22%;
-    --ring: 173 80% 51%;
-    --glass-bg: rgba(20, 28, 31, 0.78);
-    --glass-border: rgba(231, 236, 239, 0.10);
-    --glass-shadow: 0 16px 48px rgba(0, 0, 0, 0.32);
-    --glow-primary: rgba(45, 212, 191, 0.12);
+    --background: 226 28% 7%;
+    --background-deep: 226 24% 10%;
+    --foreground: 40 28% 93%;
+    --card: 225 24% 11%;
+    --card-foreground: 40 28% 93%;
+    --popover: 225 24% 11%;
+    --popover-foreground: 40 28% 93%;
+    --primary: 194 90% 54%;
+    --primary-foreground: 226 28% 7%;
+    --secondary: 224 18% 17%;
+    --secondary-foreground: 40 28% 93%;
+    --muted: 224 18% 17%;
+    --muted-foreground: 220 16% 68%;
+    --accent: 24 94% 58%;
+    --accent-foreground: 226 28% 7%;
+    --ki-gold: 45 96% 56%;
+    --destructive: 0 72% 42%;
+    --destructive-foreground: 40 28% 93%;
+    --border: 224 18% 20%;
+    --input: 224 18% 20%;
+    --ring: 194 90% 54%;
+    --glass-bg: rgba(21, 25, 35, 0.88);
+    --glass-border: rgba(242, 237, 228, 0.10);
+    --glass-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+    --glow-primary: rgba(32, 194, 243, 0.15);
   }
 
   * {
@@ -76,6 +78,7 @@
 
   a,
   button {
+    cursor: pointer;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
@@ -199,7 +202,7 @@
   /* ── Ledger headings ── */
   .section-kicker {
     font-family: var(--font-mono);
-    font-size: 0.62rem;
+    font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -207,7 +210,7 @@
   }
   .atlas-label {
     font-family: var(--font-mono);
-    font-size: 0.62rem;
+    font-size: 0.68rem;
     font-weight: 500;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -223,8 +226,125 @@
     background: hsl(var(--border));
   }
   .trace-divider {
-    height: 1px;
-    background: linear-gradient(90deg, hsl(var(--primary) / 0.9), hsl(var(--accent) / 0.7), transparent 72%);
+    height: 2px;
+    transform: skewX(-18deg);
+    transform-origin: left;
+    background: linear-gradient(90deg, hsl(var(--accent)) 0 3rem, hsl(var(--primary) / 0.9) 3rem 10rem, transparent 72%);
+  }
+
+  /* ── Manga systems layer: one burst, a few impact cuts, no character imitation ── */
+  .hero-stage {
+    position: relative;
+  }
+
+  .hero-energy {
+    isolation: isolate;
+  }
+
+  .hero-energy::before {
+    position: absolute;
+    inset: -3rem -2rem;
+    z-index: -2;
+    content: "";
+    pointer-events: none;
+    opacity: 0.72;
+    background: repeating-conic-gradient(
+      from 212deg at 56% 48%,
+      hsl(var(--primary) / 0.16) 0deg 0.7deg,
+      transparent 0.7deg 7deg,
+      hsl(var(--accent) / 0.09) 7deg 7.5deg,
+      transparent 7.5deg 13deg
+    );
+    mask-image: radial-gradient(circle at 56% 48%, black 0 18%, transparent 68%);
+    -webkit-mask-image: radial-gradient(circle at 56% 48%, black 0 18%, transparent 68%);
+  }
+
+  .hero-energy::after {
+    position: absolute;
+    right: -1.5rem;
+    bottom: -1.5rem;
+    z-index: -1;
+    width: 11rem;
+    height: 11rem;
+    content: "";
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(circle, hsl(var(--accent) / 0.2), hsl(var(--accent) / 0.04) 48%, transparent 70%);
+  }
+
+  .hero-energy .manga-panel {
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  }
+
+  .profile-panel {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .profile-panel::before {
+    position: absolute;
+    top: 0;
+    right: 1rem;
+    width: 2.5rem;
+    height: 4px;
+    content: "";
+    background: hsl(var(--accent));
+    transform: skewX(-28deg);
+  }
+
+  .profile-panel__portrait {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  }
+
+  .project-card,
+  .timeline-card,
+  .ability-card,
+  .skill-panel {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before,
+  .timeline-card::before,
+  .ability-card::before,
+  .skill-panel::before,
+  .contact-panel::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2.5rem;
+    height: 2px;
+    content: "";
+    background: hsl(var(--primary));
+  }
+
+  .project-card--featured {
+    background-image: linear-gradient(115deg, hsl(var(--primary) / 0.055), transparent 46%);
+  }
+
+  .project-card--featured::before,
+  .contact-panel::before {
+    width: 5rem;
+    background: linear-gradient(90deg, hsl(var(--accent)), hsl(var(--primary)));
+  }
+
+  .contact-panel {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-panel::after {
+    position: absolute;
+    right: -5rem;
+    bottom: -7rem;
+    width: 18rem;
+    height: 18rem;
+    content: "";
+    pointer-events: none;
+    border-radius: 50%;
+    background: repeating-conic-gradient(hsl(var(--accent) / 0.08) 0 1deg, transparent 1deg 12deg);
+    mask-image: radial-gradient(circle, black, transparent 68%);
+    -webkit-mask-image: radial-gradient(circle, black, transparent 68%);
   }
 
   /* ── Cards: matte ledger sheets, not glass ── */
@@ -249,25 +369,6 @@
     background: linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
   }
 
-  /* ── Retrieval trace ── */
-  .trace-surface {
-    position: relative;
-    background: hsl(var(--background) / 0.5);
-    border: 1px solid hsl(var(--border));
-    border-left: 2px solid hsl(var(--primary));
-  }
-  .dark .trace-surface {
-    background: hsl(var(--card) / 0.9);
-  }
-  .trace-line {
-    background: linear-gradient(90deg, hsl(var(--primary) / 0.3), hsl(var(--primary)), hsl(var(--accent)));
-    height: 1px;
-  }
-  .trace-packet {
-    animation: signal-pulse 2.8s ease-in-out infinite;
-    box-shadow: 0 0 0 4px hsl(var(--accent) / 0.14), 0 0 14px hsl(var(--accent) / 0.55);
-  }
-
   /* ── Portrait ── */
   .hero-portrait-frame {
     position: relative;
@@ -283,7 +384,7 @@
   }
 
   /* ── Ledger nodes ── */
-  .trace-node, .timeline-node {
+  .timeline-node {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -293,13 +394,9 @@
     background: hsl(var(--card));
     color: hsl(var(--primary));
   }
-  .trace-node {
-    width: 2rem; height: 2rem;
-    font-size: 0.68rem;
-  }
   .timeline-node {
     width: 2rem; height: 2rem;
-    font-size: 0.62rem;
+    font-size: 0.68rem;
     box-shadow: 0 0 0 4px hsl(var(--background));
   }
 
@@ -309,9 +406,9 @@
     justify-content: center;
     width: 2rem;
     height: 2rem;
-    border: 1px solid hsl(var(--primary));
-    background: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
+    border: 1px solid hsl(var(--accent));
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 0.78rem;
@@ -356,17 +453,19 @@
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
   }
   .command-button {
-    background: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
-    border: 1px solid hsl(var(--primary));
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+    border: 1px solid hsl(var(--accent));
   }
   .command-button:hover {
-    background: hsl(var(--accent));
-    border-color: hsl(var(--accent));
-    color: hsl(var(--accent-foreground));
+    background: hsl(var(--primary));
+    border-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
     transform: translateY(-1px);
   }
   .ghost-button {
@@ -406,7 +505,7 @@
     align-items: center;
     gap: 0.35rem;
     padding: 0.3rem 0.5rem;
-    font-size: 0.6rem;
+    font-size: 0.65rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     font-weight: 600;
@@ -424,7 +523,7 @@
     background: hsl(var(--muted) / 0.5);
     padding: 0.3rem 0.5rem;
     font-family: var(--font-mono);
-    font-size: 0.62rem;
+    font-size: 0.68rem;
     letter-spacing: 0.06em;
   }
 
@@ -457,42 +556,342 @@
 
   .text-glow { text-shadow: 0 1px 0 hsl(var(--background)), 0 8px 24px hsl(var(--primary) / 0.18); }
 
-  /* ── Retrieval demo specific ── */
-  .retrieval-input {
-    width: 100%;
-    background: hsl(var(--card));
+  /* ── Cel-shaded systems core ── */
+  .anime-scene {
+    position: relative;
+    isolation: isolate;
+    min-height: 36rem;
+    overflow: hidden;
+    contain: layout paint;
+    touch-action: pan-y;
     border: 1px solid hsl(var(--border));
-    border-left: 2px solid hsl(var(--accent));
-    padding: 0.7rem 0.9rem;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: hsl(var(--foreground));
-    outline: none;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    background:
+      linear-gradient(145deg, rgba(20, 28, 31, 0.98), rgba(7, 13, 16, 0.98)),
+      #0b1215;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.26);
+    color: #e7ecef;
   }
-  .retrieval-input:focus {
-    border-color: hsl(var(--primary));
-    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.12);
-  }
-  .retrieval-input::placeholder { color: hsl(var(--muted-foreground) / 0.7); }
 
-  .doc-dot {
-    width: 7px; height: 7px;
+  .anime-scene::before {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    content: "";
+    pointer-events: none;
+    opacity: 0.52;
+    background: repeating-conic-gradient(
+      from 210deg at 56% 42%,
+      rgba(45, 212, 191, 0.13) 0deg 0.6deg,
+      transparent 0.6deg 9deg,
+      rgba(255, 107, 53, 0.11) 9deg 9.5deg,
+      transparent 9.5deg 16deg
+    );
+    mask-image: radial-gradient(circle at 56% 42%, transparent 0 17%, black 32%, transparent 82%);
+    -webkit-mask-image: radial-gradient(circle at 56% 42%, transparent 0 17%, black 32%, transparent 82%);
+  }
+
+  .anime-scene::after {
+    position: absolute;
+    inset: 0.6rem;
+    z-index: 2;
+    content: "";
+    pointer-events: none;
+    border: 1px solid rgba(231, 236, 239, 0.09);
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  }
+
+  .anime-scene--loading {
+    display: grid;
+    place-items: center;
+  }
+
+  .anime-scene__canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .anime-scene__halftone {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.34;
+    background-image: radial-gradient(rgba(231, 236, 239, 0.2) 0.75px, transparent 0.75px);
+    background-size: 8px 8px;
+    mask-image: linear-gradient(125deg, black, transparent 44%, transparent 64%, black);
+    -webkit-mask-image: linear-gradient(125deg, black, transparent 44%, transparent 64%, black);
+  }
+
+  .anime-scene__fallback {
+    position: absolute;
+    left: 50%;
+    top: 43%;
+    z-index: 1;
+    width: 13rem;
+    aspect-ratio: 1;
+    border: 1px solid rgba(45, 212, 191, 0.55);
     border-radius: 50%;
-    background: hsl(var(--border));
-    transition: all 0.35s ease;
+    transform: translate(-50%, -50%);
+    background:
+      radial-gradient(circle, rgba(255, 107, 53, 0.72) 0 7%, transparent 8%),
+      radial-gradient(circle, rgba(45, 212, 191, 0.36), transparent 62%);
+    box-shadow: 0 0 70px rgba(45, 212, 191, 0.18);
   }
-  .doc-dot.is-active {
-    background: hsl(var(--accent));
-    box-shadow: 0 0 0 4px hsl(var(--accent) / 0.18), 0 0 10px hsl(var(--accent) / 0.45);
-    transform: scale(1.35);
+
+  .anime-scene__topline {
+    position: absolute;
+    top: 1.35rem;
+    right: 1.35rem;
+    left: 1.35rem;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: #9da9af;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
-  .doc-dot.is-dim { opacity: 0.35; }
+
+  .anime-scene__control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(45, 212, 191, 0.38);
+    background: rgba(11, 18, 21, 0.72);
+    color: #2dd4bf;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .anime-scene__control:hover {
+    border-color: #fc7a2b;
+    background: rgba(252, 122, 43, 0.14);
+    color: #fc7a2b;
+  }
+
+  .anime-scene__control.is-surging {
+    border-color: #facc15;
+    background: rgba(250, 204, 21, 0.18);
+    color: #facc15;
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.28);
+  }
+
+  .anime-scene--surge {
+    border-color: rgba(250, 204, 21, 0.65);
+    box-shadow:
+      0 20px 64px rgba(0, 0, 0, 0.42),
+      0 0 42px rgba(250, 204, 21, 0.22),
+      inset 0 0 36px rgba(252, 122, 43, 0.14);
+  }
+
+  .anime-scene--surge::before {
+    opacity: 0.92;
+    background: repeating-conic-gradient(
+      from 210deg at 56% 42%,
+      rgba(250, 204, 21, 0.24) 0deg 0.8deg,
+      transparent 0.8deg 7deg,
+      rgba(252, 122, 43, 0.18) 7deg 7.7deg,
+      transparent 7.7deg 13deg
+    );
+  }
+
+  .anime-scene__caption {
+    position: absolute;
+    right: 1.5rem;
+    bottom: 5.25rem;
+    left: 1.5rem;
+    z-index: 4;
+    max-width: 24rem;
+    padding: 1rem;
+    border-left: 3px solid #ff6b35;
+    background: linear-gradient(90deg, rgba(11, 18, 21, 0.88), rgba(11, 18, 21, 0.36));
+    backdrop-filter: blur(4px);
+  }
+
+  .anime-scene .section-kicker,
+  .anime-scene .text-primary {
+    color: #2dd4bf;
+  }
+
+  .anime-scene .text-foreground {
+    color: #e7ecef;
+  }
+
+  .anime-scene .text-muted-foreground {
+    color: #a7b1b6;
+  }
+
+  .anime-scene__layers {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    background: rgba(231, 236, 239, 0.14);
+    border: 1px solid rgba(231, 236, 239, 0.14);
+  }
+
+  .anime-scene__layers span {
+    display: flex;
+    min-width: 0;
+    min-height: 2.5rem;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem;
+    background: rgba(11, 18, 21, 0.84);
+    color: #d7dee1;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .anime-scene__layers b {
+    color: #ff6b35;
+    font-weight: 400;
+  }
+
+  /* ── 20-Technique Motion System CSS Layer ── */
+  .glitch-text {
+    position: relative;
+    display: inline-block;
+  }
+
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .glitch-text:hover::before,
+  .glitch-text.is-glitching::before {
+    opacity: 0.85;
+    color: hsl(var(--primary));
+    animation: glitch-slice-a 320ms steps(2, end) both;
+  }
+
+  .glitch-text:hover::after,
+  .glitch-text.is-glitching::after {
+    opacity: 0.85;
+    color: hsl(var(--accent));
+    animation: glitch-slice-b 320ms steps(2, end) both;
+  }
+
+  .light-sweep-surface {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .light-sweep-surface::after {
+    content: "";
+    position: absolute;
+    inset: -20% -60%;
+    pointer-events: none;
+    z-index: 15;
+    background: linear-gradient(
+      115deg,
+      transparent 35%,
+      hsl(var(--primary) / 0.12) 45%,
+      rgba(255, 255, 255, 0.24) 50%,
+      hsl(var(--accent) / 0.1) 55%,
+      transparent 65%
+    );
+    transform: translateX(-110%) skewX(-18deg);
+    transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .light-sweep-surface:hover::after,
+  .light-sweep-surface:focus-within::after {
+    transform: translateX(110%) skewX(-18deg);
+  }
+
+  .overshoot-hover {
+    transition:
+      transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1),
+      border-color 0.2s ease,
+      box-shadow 0.25s ease,
+      background-color 0.2s ease;
+  }
+
+  .overshoot-hover:hover {
+    transform: translateY(-4px) scale(1.015);
+  }
+
+  .impact-shake-active {
+    animation: impact-shake-frame 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
 }
 
-@keyframes signal-pulse {
-  0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.9); }
-  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+@keyframes glitch-slice-a {
+  0% {
+    transform: translate3d(-2px, 0, 0);
+    clip-path: inset(12% 0 65% 0);
+  }
+  33% {
+    transform: translate3d(3px, -1px, 0);
+    clip-path: inset(48% 0 28% 0);
+  }
+  66% {
+    transform: translate3d(-2px, 1px, 0);
+    clip-path: inset(72% 0 8% 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes glitch-slice-b {
+  0% {
+    transform: translate3d(2px, 1px, 0);
+    clip-path: inset(60% 0 14% 0);
+  }
+  33% {
+    transform: translate3d(-3px, 0, 0);
+    clip-path: inset(18% 0 58% 0);
+  }
+  66% {
+    transform: translate3d(2px, -1px, 0);
+    clip-path: inset(34% 0 40% 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
+@keyframes impact-shake-frame {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  15% {
+    transform: translate3d(-4px, 3px, 0);
+  }
+  30% {
+    transform: translate3d(4px, -3px, 0);
+  }
+  45% {
+    transform: translate3d(-3px, -2px, 0);
+  }
+  60% {
+    transform: translate3d(2px, 2px, 0);
+  }
+  75% {
+    transform: translate3d(-1px, 1px, 0);
+  }
 }
 
 @media (pointer: coarse) {
@@ -500,8 +899,43 @@
   .touch-target { min-width: 44px; min-height: 44px; }
 }
 
+@media (max-width: 1120px) {
+  .anime-scene__layers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .hero-energy::before {
+    inset: -2rem -1rem;
+    opacity: 0.48;
+  }
+
+  .anime-scene {
+    min-height: 32rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .anime-scene__caption {
+    right: 1rem;
+    bottom: 5rem;
+    left: 1rem;
+  }
+
+  .anime-scene__layers {
+    right: 0.8rem;
+    bottom: 0.8rem;
+    left: 0.8rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .anime-scene__layers span {
+    min-height: 2rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  .trace-packet { animation: none !important; }
 }

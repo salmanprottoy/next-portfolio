@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils";
 import { ReactNode } from "react";
-import SectionMotion from "./SectionMotion";
 
 interface SectionProps {
   id: string;
@@ -14,11 +13,11 @@ export default function Section({ id, children, className }: SectionProps) {
       id={id}
       tabIndex={-1}
       className={cn(
-        "section-shell relative w-full scroll-mt-24 overflow-hidden px-5 py-20 md:px-10 md:py-28 lg:px-20",
+        "section-shell relative w-full scroll-mt-24 overflow-hidden px-5 py-16 sm:px-8 md:py-20 lg:px-12 xl:py-24",
         className
       )}
     >
-      <SectionMotion>{children}</SectionMotion>
+      <div className="relative z-10 mx-auto w-full max-w-7xl">{children}</div>
     </section>
   );
 }
