@@ -111,7 +111,7 @@ export const featuredSocials = ["github", "linkedin"];
 
 // ─── Resume ────────────────────────────────────────────────────
 export const resume = {
-  link: "/md-salman-hossan-prottoy-resume.pdf",
+  link: "https://drive.google.com/file/d/19Xjj5BK8paFgnI-HIOxWN8R1QvAg9L5f/view",
   text: "Resume",
 };
 
