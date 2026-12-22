@@ -13,7 +13,7 @@ export default function Section({ id, children, className }: SectionProps) {
       id={id}
       tabIndex={-1}
       className={cn(
-        "section-shell relative w-full scroll-mt-24 overflow-hidden px-5 py-16 sm:px-8 md:py-20 lg:px-12 xl:py-24",
+        "section-shell relative w-full scroll-mt-24 overflow-x-clip px-5 py-16 sm:px-8 md:py-20 lg:px-12 xl:py-24",
         className
       )}
     >

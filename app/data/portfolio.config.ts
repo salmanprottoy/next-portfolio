@@ -7,16 +7,16 @@
 
 // ─── Site / Branding ───────────────────────────────────────────
 export const siteConfig = {
-  fullName: "Md. Salman Hossan Prottoy",
+  fullName: "Md Salman Hossan Prottoy",
   shortName: "SP",
-  defaultTitle: "Md. Salman Hossan Prottoy — AI Engineer | Full-Stack Software Engineer",
+  defaultTitle: "Md Salman Hossan Prottoy — AI Engineer | Full-Stack Software Engineer",
   jobTitle: "AI Engineer | Full-Stack Software Engineer",
   metaDescription:
     "AI Engineer & Full-Stack Software Engineer with 4+ years building production RAG, full-stack and AI-enabled systems — RAG platform with document ingestion, multi-LLM retrieval, vector search, caching & Docker deployment. MSc Artificial Intelligence at University of Jyväskylä.",
   siteUrl: "https://salmanprottoy.vercel.app",
-  author: "Md. Salman Hossan Prottoy",
+  author: "Md Salman Hossan Prottoy",
   twitterHandle: "salman_prottoy",
-  lastUpdated: "September 2026",
+  lastUpdated: "December 2026",
 };
 
 // ─── Contact ───────────────────────────────────────────────────
@@ -37,7 +37,7 @@ export const heroConfig = {
   location: "Jyväskylä, Finland",
   intro:
     "I build production AI and full-stack systems end to end—from RAG retrieval and multi-agent workflows to zero-downtime data platforms—using TypeScript, Python, Go, React, and AWS.",
-  availabilityText: "Open to AI & Full-Stack opportunities",
+  availabilityText: "Open to AI & Full-Stack roles · Full Finnish work auth · Available Jan 2027",
   ctaContactText: "Contact me",
   ctaScrollText: "View selected work",
 };
@@ -111,7 +111,7 @@ export const featuredSocials = ["github", "linkedin"];
 
 // ─── Resume ────────────────────────────────────────────────────
 export const resume = {
-  link: "https://drive.google.com/file/d/19Xjj5BK8paFgnI-HIOxWN8R1QvAg9L5f/view",
+  link: "/md-salman-hossan-prottoy-resume.pdf",
   text: "Resume",
 };
 
@@ -128,51 +128,32 @@ export const Experience = [
     company: "Brand Cloud Inc. · Tokyo, Japan (Remote)",
     date: "Sep 2023 — Jun 2026",
     summary:
-      "Shipped production AI tools and full-stack client products (LangChain + ChromaDB RAG platform, Stripe billing, booking), led zero-downtime CMS-to-RDS PostgreSQL migration, deployed AWS EC2/Nginx with DevSecOps CI/CD, and led sprint planning for a team of 5.",
-    highlights: ["LangChain & ChromaDB RAG", "Zero-downtime RDS migration", "Next.js & Stripe", "Team of 5 · AWS EC2"],
+      "Built and shipped production AI and full-stack systems (LangChain + ChromaDB RAG platform, Redis caching, Docker, Stripe billing, booking), migrated CMS data to PostgreSQL on Amazon RDS with zero downtime, automated GitHub CI/CD, and led sprint planning for a team of 5.",
+    highlights: ["LangChain & ChromaDB RAG", "Redis caching & Docker", "Zero-downtime RDS migration", "Team of 5 · AWS EC2"],
     bullets: [
-      "Built web apps and AI tools for client products that let people ask questions about their own documents, using TypeScript, React, Next.js, and LLMs.",
-      "Built a production RAG platform with LangChain, covering document ingestion, vector-search retrieval on ChromaDB, multi-LLM integration, and response caching in Redis, packaged in Docker.",
-      "Shipped full-stack features including Stripe subscription billing and booking in TypeScript, React, Next.js, and Tailwind CSS deployed to Vercel.",
-      "Migrated CMS data to PostgreSQL on Amazon RDS with zero downtime and deployed services on AWS EC2 with Nginx and DevSecOps GitHub CI/CD.",
-      "Led sprint planning for a team of five engineers, mentored junior engineers, and conducted code and architecture reviews.",
+      "Built and shipped production AI and full-stack web applications end-to-end using Python, TypeScript, React, Next.js, and Docker.",
+      "Architected a production RAG platform with LangChain, implementing document ingestion, semantic vector-search retrieval on ChromaDB, and multi-LLM integration for grounded question answering.",
+      "Added Redis response caching and Docker containerisation to the RAG platform, reducing redundant LLM calls and keeping deployments repeatable.",
+      "Delivered full-stack AI and SaaS features across several client products, including the RAG platform, Stripe subscription billing, and booking, using TypeScript, React, Next.js, and Vercel.",
+      "Migrated production CMS data to PostgreSQL on Amazon RDS with zero downtime, giving applications a reliable managed database.",
+      "Automated GitHub CI/CD pipelines and deployed services on AWS EC2 with Nginx using DevSecOps practices, making releases faster and more secure.",
+      "Led sprint planning for a team of five engineers, mentored junior engineers, and ran code reviews to improve delivery speed and code quality.",
     ],
   },
   {
     jobTitle: "Junior Software Engineer",
     company: "W3 Engineers Limited · Dhaka, Bangladesh",
-    date: "May 2022 — Aug 2023",
+    date: "Nov 2021 — Aug 2023",
     summary:
-      "Built REST & GraphQL APIs and async AWS SQS data pipelines in Go and Node.js for a multi-tenant travel platform powering 30+ sites; migrated backend services from Django to Go to cut latency and integrated Amazon EFS.",
-    highlights: ["Go & Node.js APIs", "Django → Go migration", "AWS SQS pipelines", "30+ multi-tenant sites"],
+      "Built scalable Go and Node.js REST & GraphQL APIs and async AWS SQS data pipelines for a multi-tenant travel platform powering dozens of sites, migrated backend services from Django to Go, and developed Flask/MySQL scraping services and Vue.js/InfluxDB monitoring dashboards.",
+    highlights: ["Go & Node.js APIs", "Django → Go migration", "AWS SQS pipelines", "Vue.js & InfluxDB"],
     bullets: [
-      "Built backend APIs and data pipelines in Go and Node.js for a multi-tenant travel platform running dozens of websites.",
-      "Moved backend services from Django to Go as part of a team migration, improving API performance and lowering response latency.",
-      "Built asynchronous data pipelines on AWS with Amazon SQS pulling external providers into one unified schema.",
-      "Integrated Amazon EFS file storage on AWS EC2 and wrote database migration scripts.",
-    ],
-  },
-  {
-    jobTitle: "Software Engineer Intern",
-    company: "W3 Engineers Limited · Dhaka, Bangladesh",
-    date: "Nov 2021 — May 2022",
-    summary:
-      "Built reusable Vue.js frontend features for an enterprise network-monitoring application and developed REST APIs with Go/Beego and PostgreSQL.",
-    highlights: ["Vue.js", "Go / Beego", "PostgreSQL"],
-    bullets: [
-      "Developed Vue.js frontend features for an enterprise network-monitoring application.",
-      "Built REST APIs with Beego, Swagger UI, and PostgreSQL.",
-    ],
-  },
-  {
-    jobTitle: "Undergraduate Teaching Assistant",
-    company: "American International University-Bangladesh · Dhaka, Bangladesh",
-    date: "May 2021 — Aug 2021",
-    summary:
-      "Supported ~80 students in the Web Technologies course through lab guidance, grading, and instructional materials.",
-    highlights: ["Web Technologies", "Mentoring (~80 students)"],
-    bullets: [
-      "Provided academic support in Web Technologies for ~80 students.",
+      "Built scalable backend APIs, asynchronous data pipelines, and monitoring dashboards in Go, Python, Node.js, and Vue.js for multi-tenant and enterprise systems.",
+      "Designed and built a large share of the REST and GraphQL API endpoints in Go and Node.js powering dozens of domains on a multi-tenant travel platform.",
+      "Built asynchronous data ingestion pipelines on AWS with Amazon SQS to unify feeds from several external providers into a single structured schema.",
+      "Migrated backend services from Django to Go and ran regular performance tests to fix bottlenecks, improving API throughput and lowering response latency.",
+      "Integrated Amazon EFS storage on AWS EC2 and wrote database migration scripts for smooth schema transitions and faster file access.",
+      "Developed REST APIs with PostgreSQL and Swagger docs, Python Flask and MySQL data-scraping services, and Vue.js monitoring dashboards backed by InfluxDB.",
     ],
   },
 ];
@@ -184,14 +165,14 @@ export const Educations = [
     exam: "MSc Artificial Intelligence",
     year: "Aug 2025 — Jun 2027 (Expected)",
     detail:
-      "MSc Thesis (in progress): Explainable AI (XAI) · Agent Technologies · Deep-Learning for Cognitive Computing · SOA and Cloud Computing · Semantic Technologies",
+      "MSc Thesis: An LLM-based Conversational Interface for Explainable NIMBUS (DESDEO · XAI)",
   },
   {
     institution: "American International University-Bangladesh · Dhaka, Bangladesh",
     exam: "BSc Computer Science & Engineering",
     year: "Jan 2018 — Sep 2021",
     detail:
-      "Data Structure · Algorithms · OOP · Introduction to Database · Artificial Intelligence · Data Warehousing and Data Mining · Web Technologies",
+      "Vice Chancellor's Award · Springer-published BSc thesis on Bangla fake-news detection",
   },
 ];
 
@@ -228,13 +209,16 @@ export const Skills = [
   { name: "TypeScript", icon: "typescript" },
   { name: "JavaScript", icon: "javascript" },
   { name: "Go", icon: "go" },
+  { name: "SQL", icon: "postgresql" },
   { name: "Java", icon: "java" },
   { name: "C/C++", icon: "cplusplus" },
   { name: "React.js", icon: "react" },
   { name: "React Native", icon: "react" },
   { name: "Next.js", icon: "nextdotjs" },
+  { name: "SvelteKit", icon: "svelte" },
   { name: "Vue.js", icon: "vuedotjs" },
   { name: "Tailwind CSS", icon: "tailwindcss" },
+  { name: "FastAPI", icon: "python" },
   { name: "Node.js", icon: "nodedotjs" },
   { name: "NestJS", icon: "nestjs" },
   { name: "Express.js", icon: "express" },
@@ -252,14 +236,20 @@ export const Skills = [
   { name: "MySQL", icon: "mysql" },
   { name: "AWS", icon: "aws" },
   { name: "Docker", icon: "docker" },
+  { name: "GitHub Actions", icon: "github" },
   { name: "CI/CD", icon: "cicd" },
   { name: "Vercel", icon: "vercel" },
   { name: "Nginx", icon: "nginx" },
+  { name: "Pytest", icon: "python" },
+  { name: "Jest", icon: "jest" },
   { name: "RAG", icon: "rag" },
   { name: "LLMs", icon: "llm" },
   { name: "LangChain", icon: "langchain" },
   { name: "CrewAI", icon: "crewai" },
+  { name: "Ollama", icon: "llm" },
   { name: "TensorFlow", icon: "tensorflow" },
+  { name: "YOLO11", icon: "tensorflow" },
+  { name: "XGBoost", icon: "tensorflow" },
   { name: "Vector Search", icon: "vector" },
   { name: "Multi-Agent Systems", icon: "multiagent" },
   { name: "NLP", icon: "nlp" },

@@ -6,18 +6,18 @@ describe("hero — visitor-facing portfolio actions", () => {
   const renderHero = () =>
     render(
       <HeroSection
-        name="Md. Salman Hossan Prottoy"
+        name="Md Salman Hossan Prottoy"
         titleA="AI Engineer"
         titleB="Full-Stack Software Engineer"
         imageUrl="/salman-256.webp"
-        imageAlt="Md. Salman Hossan Prottoy"
+        imageAlt="Md Salman Hossan Prottoy"
         contactEmail="salman.prottoy@gmail.com"
       />
     );
 
   it("shows the portfolio owner and engineering roles", () => {
     renderHero();
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/MD\. SALMAN\s*HOSSAN PROTTOY/);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/MD SALMAN\s+HOSSAN PROTTOY/);
     expect(screen.getByText("AI Engineer")).toBeInTheDocument();
     expect(screen.getByText("Full-Stack Software Engineer")).toBeInTheDocument();
   });

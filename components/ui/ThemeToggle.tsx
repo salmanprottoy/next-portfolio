@@ -36,7 +36,7 @@ export default function ThemeToggle() {
     >
       <motion.div
         initial={false}
-        animate={{ rotate: isDark ? 0 : 180, scale: isDark ? 1 : 0 }}
+        animate={{ rotate: isDark ? -180 : 0, scale: isDark ? 0 : 1 }}
         transition={prefersReducedMotion === true ? { duration: 0 } : { duration: 0.3, ease: "easeInOut" }}
         className="absolute"
       >
@@ -44,7 +44,7 @@ export default function ThemeToggle() {
       </motion.div>
       <motion.div
         initial={false}
-        animate={{ rotate: isDark ? -180 : 0, scale: isDark ? 0 : 1 }}
+        animate={{ rotate: isDark ? 0 : 180, scale: isDark ? 1 : 0 }}
         transition={prefersReducedMotion === true ? { duration: 0 } : { duration: 0.3, ease: "easeInOut" }}
         className="absolute"
       >

@@ -30,19 +30,19 @@ import {
 const coreStackGroups = [
   {
     label: "AI & ML",
-    items: ["RAG", "LangChain", "ChromaDB", "Multi-Agent (CrewAI)", "Explainable AI (XAI)", "TensorFlow", "NLP"],
+    items: ["RAG", "LangChain", "ChromaDB", "Multi-Agent (CrewAI)", "Ollama", "YOLO11", "XGBoost", "OWL/SPARQL", "XAI", "TensorFlow", "NLP"],
   },
   {
     label: "Languages",
-    items: ["Python", "TypeScript", "Go", "Java", "SQL"],
+    items: ["Python", "TypeScript", "Go", "SQL", "Java", "C/C++"],
   },
   {
     label: "Web & Mobile",
-    items: ["React", "Next.js", "React Native", "Node.js", "NestJS", "GraphQL"],
+    items: ["FastAPI", "React", "Next.js", "SvelteKit", "React Native", "Node.js", "NestJS", "GraphQL"],
   },
   {
     label: "Data & Cloud",
-    items: ["PostgreSQL / PostGIS", "Redis", "AWS (EC2, RDS, Lambda, SQS)", "Docker", "CI/CD"],
+    items: ["PostgreSQL / PostGIS", "Redis", "AWS (EC2, RDS, Lambda, SQS)", "Docker", "GitHub Actions", "CI/CD", "Pytest", "Jest"],
   },
 ];
 
@@ -53,7 +53,7 @@ export default function Home() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="portfolio-shell relative min-h-screen overflow-x-hidden bg-background font-sans text-foreground selection:bg-primary/25">
+      <div className="portfolio-shell relative min-h-screen overflow-x-clip bg-background font-sans text-foreground selection:bg-primary/25">
         <a
           id="skip-link"
           href="#main-content"
@@ -196,8 +196,8 @@ export default function Home() {
                       </h3>
                       <p className="mt-1 text-sm text-primary">{Educations[0].institution}</p>
                       <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                        MSc Thesis (in progress):{" "}
-                        <span className="font-semibold text-foreground">Explainable AI (XAI)</span>.
+                        MSc Thesis:{" "}
+                        <span className="font-semibold text-foreground">An LLM-based Conversational Interface for Explainable NIMBUS (XAI / DESDEO)</span>.
                       </p>
                       <p className="mt-4 border-t border-border pt-3 font-mono text-xs text-muted-foreground">
                         BSc Computer Science &amp; Engineering · AIUB (2021)

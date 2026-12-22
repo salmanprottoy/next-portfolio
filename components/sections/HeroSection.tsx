@@ -79,12 +79,12 @@ export default function HeroSection({
             />
           </div>
           <div className="min-w-0">
-            <p className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
-              <AccessibleIcon icon={MapPin} className="h-3.5 w-3.5 text-primary" />
+            <p className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
+              <AccessibleIcon icon={MapPin} className="h-3.5 w-3.5 shrink-0 text-primary" />
               {location}
             </p>
-            <p className="mt-1 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.06em] text-foreground">
-              <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+            <p className="mt-1 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.06em] text-foreground">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
               {availabilityText}
             </p>
           </div>
@@ -96,7 +96,7 @@ export default function HeroSection({
           transition={{ duration: 0.38, delay: 0.06, ease: easeEditorial }}
           className="font-display text-[clamp(2.75rem,5.8vw,5.6rem)] font-bold leading-[0.88] tracking-[-0.04em] text-foreground"
         >
-          <span className="block">{firstNameLine.toUpperCase()}</span>
+          <span className="block">{firstNameLine.toUpperCase()}</span>{" "}
           <span className="block text-primary">{secondNameLine.toUpperCase()}</span>
         </motion.h1>
 

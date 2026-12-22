@@ -60,7 +60,7 @@ const SCENARIOS: TraceScenario[] = [
       {
         source: "University of Jyväskylä · MSc AI",
         score: 0.97,
-        snippet: "MSc Thesis (in progress): Explainable AI (XAI) & interpretable models",
+        snippet: "Explainable NIMBUS (DESDEO): LLM explanations grounded in KKT & SHAP artifacts",
       },
       {
         source: "Springer ICFIR · Published Paper",
@@ -69,14 +69,14 @@ const SCENARIOS: TraceScenario[] = [
       },
     ],
     attributions: [
-      { token: "Explainable AI", weight: 0.96, high: true },
-      { token: "Attribution", weight: 0.86, high: true },
-      { token: "MSc Thesis", weight: 0.79 },
-      { token: "Model Stacking", weight: 0.72 },
+      { token: "Explainable NIMBUS", weight: 0.96, high: true },
+      { token: "KKT & SHAP", weight: 0.88, high: true },
+      { token: "DESDEO", weight: 0.82 },
+      { token: "Ollama", weight: 0.74 },
       { token: "Springer", weight: 0.65 },
     ],
     answer:
-      "Pursuing his MSc thesis in Explainable AI (XAI) at the University of Jyväskylä—building on peer-reviewed Springer ML research in imbalanced classification and model stacking.",
+      "Building a grounded LLM conversational interface in Python/FastAPI for DESDEO's Explainable NIMBUS method, verified against KKT multipliers, trade-off matrices, and SHAP values.",
   },
   {
     id: "systems",

@@ -17,7 +17,7 @@ describe("portfolio data contract — seam: public exports from app/data/*", () 
     expect(values).not.toContain("3+");
   });
 
-  it("Projects has 6 entries and RAG card uses Multi-LLM not 500+", () => {
+  it("Projects has 6 entries, RAG uses Multi-LLM, and public repos have sourceUrls", () => {
     expect(Projects).toHaveLength(6);
     const rag = Projects.find((p) => p.title === "Production RAG platform");
     expect(rag).toBeDefined();
@@ -26,15 +26,22 @@ describe("portfolio data contract — seam: public exports from app/data/*", () 
     expect(rag!.metric).not.toBe("500+");
     // independent literal: tags contain RAG stack
     expect(rag!.tags).toEqual(expect.arrayContaining(["RAG", "LLMs", "Vector search"]));
+
+    const thesis = Projects.find((p) => p.title.includes("Explainable NIMBUS"));
+    expect(thesis).toBeDefined();
+    expect(thesis!.sourceUrl).toBe("https://github.com/salmanprottoy/DESDEO");
+
+    const picky = Projects.find((p) => p.title.includes("Picky"));
+    expect(picky).toBeDefined();
+    expect(picky!.sourceUrl).toBe("https://github.com/khawajaawais1/picky-berry-assistant");
   });
 
-  it("Experience has 4 roles in chronological order Sep 2023—Jun 2026 first", () => {
-    expect(Experience).toHaveLength(4);
+  it("Experience has 2 consolidated roles in chronological order Sep 2023—Jun 2026 first", () => {
+    expect(Experience).toHaveLength(2);
     expect(Experience[0].date).toBe("Sep 2023 — Jun 2026");
     expect(Experience[0].company).toContain("Brand Cloud");
-    expect(Experience[1].date).toBe("May 2022 — Aug 2023");
-    expect(Experience[2].date).toBe("Nov 2021 — May 2022");
-    expect(Experience[3].date).toBe("May 2021 — Aug 2021");
+    expect(Experience[1].date).toBe("Nov 2021 — Aug 2023");
+    expect(Experience[1].company).toContain("W3 Engineers");
   });
 
   it("Skills expose AI/ML seam with Vector Search and Multi-Agent Systems", () => {
