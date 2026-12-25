@@ -3,6 +3,7 @@
 import React from "react";
 import {
   ArrowUp,
+  BookOpen,
   Facebook,
   FileText,
   Github,
@@ -61,13 +62,22 @@ export default function Footer() {
           <span className="mx-1 hidden h-4 w-px bg-border sm:inline-block" aria-hidden="true" />
 
           <Link
+            href={contact.orcid}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="focus-ring inline-flex min-h-11 items-center gap-1.5 px-2.5 text-muted-foreground transition-colors hover:text-primary"
+          >
+            <AccessibleIcon icon={BookOpen} className="h-3.5 w-3.5" />
+            ORCID
+          </Link>
+          <Link
             href={resume.link}
             target="_blank"
             rel="noopener noreferrer"
             className="focus-ring inline-flex min-h-11 items-center gap-1.5 px-2.5 text-muted-foreground transition-colors hover:text-primary"
           >
             <AccessibleIcon icon={FileText} className="h-3.5 w-3.5" />
-            Resume
+            {resume.text}
           </Link>
           <a
             href={`mailto:${contact.email}`}

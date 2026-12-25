@@ -116,7 +116,7 @@ export const metadata: Metadata = {
         url: profileImageUrl,
         width: 1200,
         height: 630,
-        alt: `${siteConfig.author} — AI Engineer | Full-Stack Software Engineer`,
+        alt: `${siteConfig.author} | AI Researcher & Software Engineer`,
       },
     ],
   },

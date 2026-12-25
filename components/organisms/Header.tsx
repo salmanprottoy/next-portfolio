@@ -10,8 +10,8 @@ import AccessibleIcon from "@/components/ui/AccessibleIcon";
 import useReducedMotionPreference from "@/hooks/useReducedMotionPreference";
 
 const navLinks = [
-  { label: "Work", href: "#projects" },
-  { label: "Experience", href: "#experience" },
+  { label: "Research", href: "#projects" },
+  { label: "Background", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ];
 

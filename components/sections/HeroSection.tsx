@@ -6,8 +6,10 @@ import { motion } from "framer-motion";
 import {
   ArrowDown,
   ArrowUpRight,
+  BookOpen,
   FileText,
   Github,
+  GraduationCap,
   Linkedin,
   Mail,
   MapPin,
@@ -31,7 +33,7 @@ interface HeroSectionProps {
   contactEmail: string;
   resumeUrl?: string;
   resumeText?: string;
-  availabilityText?: string;
+  affiliationText?: string;
   ctaContactText?: string;
   ctaScrollText?: string;
 }
@@ -40,15 +42,16 @@ export default function HeroSection({
   name,
   titleA,
   titleB,
+  intro,
   location = "Jyväskylä, Finland",
   imageUrl,
   imageAlt,
   contactEmail,
   resumeUrl = "/api/resume",
-  resumeText = "Resume",
-  availabilityText = "Open to AI & full-stack roles",
-  ctaContactText = "Let's talk",
-  ctaScrollText = "Explore the work",
+  resumeText = "CV",
+  affiliationText = "MSc Artificial Intelligence · University of Jyväskylä",
+  ctaContactText = "Contact",
+  ctaScrollText = "Research & work",
 }: HeroSectionProps) {
   const nameParts = name.trim().split(/\s+/);
   const nameBreak = Math.ceil(nameParts.length / 2);
@@ -83,9 +86,9 @@ export default function HeroSection({
               <AccessibleIcon icon={MapPin} className="h-3.5 w-3.5 shrink-0 text-primary" />
               {location}
             </p>
-            <p className="mt-1 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.06em] text-foreground">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-              {availabilityText}
+            <p className="mt-1 flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.06em] text-foreground">
+              <AccessibleIcon icon={GraduationCap} className="h-3.5 w-3.5 shrink-0 text-accent" />
+              {affiliationText}
             </p>
           </div>
         </motion.div>
@@ -109,6 +112,17 @@ export default function HeroSection({
           <span className="title-chip border-primary/30 bg-primary/10 text-foreground">{titleA}</span>
           <span className="title-chip title-chip-accent">{titleB}</span>
         </motion.div>
+
+        {intro && (
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.36, delay: 0.15, ease: easeEditorial }}
+            className="mt-5 max-w-[58ch] text-base leading-[1.68] text-muted-foreground"
+          >
+            {intro}
+          </motion.p>
+        )}
 
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -147,6 +161,16 @@ export default function HeroSection({
           >
             <AccessibleIcon icon={Github} className="h-4 w-4" />
             GitHub
+          </Link>
+          <span className="h-3 w-px bg-border" aria-hidden="true" />
+          <Link
+            href={contact.orcid}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="focus-ring inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground transition-colors hover:text-primary"
+          >
+            <AccessibleIcon icon={BookOpen} className="h-4 w-4" />
+            ORCID
           </Link>
           <span className="h-3 w-px bg-border" aria-hidden="true" />
           <Link

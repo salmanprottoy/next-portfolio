@@ -17,9 +17,9 @@ import { Projects, type Project, type ProjectKind } from "@/app/data/projects";
 
 const filters: Array<{ key: "all" | ProjectKind; label: string }> = [
   { key: "all", label: "All" },
+  { key: "research", label: "Research" },
   { key: "ai", label: "AI & Agents" },
   { key: "platform", label: "Systems" },
-  { key: "research", label: "Research" },
 ];
 
 const kindLabels: Record<ProjectKind, string> = {
@@ -105,8 +105,15 @@ function DossierBody({ project }: { project: Project }) {
             rel="noopener noreferrer"
             className="focus-ring inline-flex min-h-11 items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-primary transition-colors hover:text-accent"
           >
-            <AccessibleIcon icon={project.kind === "research" ? BookOpen : Github} className="h-3.5 w-3.5" />
-            {project.kind === "research" ? "Read Springer publication" : "View source"}
+            <AccessibleIcon
+              icon={project.sourceUrl.includes("springer.com") ? BookOpen : Github}
+              className="h-3.5 w-3.5"
+            />
+            {project.sourceUrl.includes("springer.com")
+              ? "Read Springer publication"
+              : project.kind === "research"
+              ? "View repository"
+              : "View source"}
           </Link>
         )}
         {!project.liveUrl && (!project.sourceUrl || project.sourceUrl === "#") && (
@@ -154,9 +161,9 @@ export default function ProjectsSection() {
       {/* Section Header + Filter Bar */}
       <div className="flex flex-col gap-5 border-b border-border pb-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="section-kicker">01 · Selected Work</p>
+          <p className="section-kicker">01 · Research &amp; Projects</p>
           <h2 className="mt-2 font-display text-balance text-[2.2rem] font-bold leading-[0.94] tracking-[-0.035em] text-foreground md:text-[3.1rem]">
-            Built, measured, shipped.
+            Research, systems, code.
           </h2>
         </div>
 

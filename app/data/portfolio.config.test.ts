@@ -17,8 +17,13 @@ describe("portfolio data contract — seam: public exports from app/data/*", () 
     expect(values).not.toContain("3+");
   });
 
-  it("Projects has 6 entries, RAG uses Multi-LLM, and public repos have sourceUrls", () => {
+  it("Projects has 6 entries led by research, RAG uses Multi-LLM, and public repos have sourceUrls", () => {
     expect(Projects).toHaveLength(6);
+    expect(Projects[0].kind).toBe("research");
+    expect(Projects[0].sourceUrl).toBe("https://github.com/salmanprottoy/DESDEO");
+    expect(Projects[1].kind).toBe("research");
+    expect(Projects[1].sourceUrl).toBe("https://link.springer.com/chapter/10.1007/978-981-19-2445-3_51");
+
     const rag = Projects.find((p) => p.title === "Production RAG platform");
     expect(rag).toBeDefined();
     expect(rag!.metric).toBe("Multi-LLM");
@@ -26,10 +31,6 @@ describe("portfolio data contract — seam: public exports from app/data/*", () 
     expect(rag!.metric).not.toBe("500+");
     // independent literal: tags contain RAG stack
     expect(rag!.tags).toEqual(expect.arrayContaining(["RAG", "LLMs", "Vector search"]));
-
-    const thesis = Projects.find((p) => p.title.includes("Explainable NIMBUS"));
-    expect(thesis).toBeDefined();
-    expect(thesis!.sourceUrl).toBe("https://github.com/salmanprottoy/DESDEO");
 
     const picky = Projects.find((p) => p.title.includes("Picky"));
     expect(picky).toBeDefined();

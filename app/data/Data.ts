@@ -6,6 +6,7 @@ export {
   siteConfig,
   contact,
   heroConfig,
+  researchInterests,
   impactStats,
   focusAreas,
   socialMedia,

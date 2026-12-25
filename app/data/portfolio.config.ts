@@ -9,10 +9,10 @@
 export const siteConfig = {
   fullName: "Md Salman Hossan Prottoy",
   shortName: "SP",
-  defaultTitle: "Md Salman Hossan Prottoy — AI Engineer | Full-Stack Software Engineer",
-  jobTitle: "AI Engineer | Full-Stack Software Engineer",
+  defaultTitle: "Md Salman Hossan Prottoy | AI Researcher & Software Engineer",
+  jobTitle: "AI Researcher | Software Engineer",
   metaDescription:
-    "AI Engineer & Full-Stack Software Engineer with 4+ years building production RAG, full-stack and AI-enabled systems — RAG platform with document ingestion, multi-LLM retrieval, vector search, caching & Docker deployment. MSc Artificial Intelligence at University of Jyväskylä.",
+    "MSc researcher in Artificial Intelligence at the University of Jyväskylä focusing on explainable AI, grounded LLM interfaces, and multi-agent systems, with over four years of production software engineering.",
   siteUrl: "https://salmanprottoy.vercel.app",
   author: "Md Salman Hossan Prottoy",
   twitterHandle: "salman_prottoy",
@@ -26,26 +26,36 @@ export const contact = {
   location: "Jyväskylä, Finland",
   linkedin: "https://linkedin.com/in/salman-prottoy",
   github: "https://github.com/salmanprottoy",
+  orcid: "https://orcid.org/0000-0002-8521-1872",
 };
 
 // ─── Hero Section ─────────────────────────────────────────────
 export const heroConfig = {
   name: siteConfig.fullName,
-  eyebrow: "AI Engineer · Full-Stack Software Engineer",
-  titleA: "AI Engineer",
-  titleB: "Full-Stack Software Engineer",
+  eyebrow: "AI Researcher · Software Engineer",
+  titleA: "AI Researcher",
+  titleB: "Software Engineer",
   location: "Jyväskylä, Finland",
   intro:
-    "I build production AI and full-stack systems end to end—from RAG retrieval and multi-agent workflows to zero-downtime data platforms—using TypeScript, Python, Go, React, and AWS.",
-  availabilityText: "Open to AI & Full-Stack roles · Full Finnish work auth · Available Jan 2027",
-  ctaContactText: "Contact me",
-  ctaScrollText: "View selected work",
+    "Researching explainable and grounded LLM interfaces in the Multiobjective Optimization Group (DESDEO) at the University of Jyväskylä, backed by over four years of production software engineering in Python, TypeScript, and Go.",
+  affiliationText: "MSc Artificial Intelligence · University of Jyväskylä",
+  ctaContactText: "Contact",
+  ctaScrollText: "Research & work",
 };
+
+// ─── Research Interests ───────────────────────────────────────
+export const researchInterests = [
+  "Explainable AI (XAI)",
+  "Grounded LLM Interfaces",
+  "Interactive Multiobjective Optimization",
+  "Multi-Agent Systems",
+  "Software Engineering for AI (xOps)",
+];
 
 // ─── Impact Signals ────────────────────────────────────────────
 export const impactStats = [
   { value: "93.1%", label: "F1 on published Bangla fake-news study" },
-  { value: "0", label: "downtime — CMS to PostgreSQL on RDS" },
+  { value: "0", label: "downtime in CMS to PostgreSQL RDS migration" },
   { value: "40%", label: "of travel platform API endpoints shipped" },
   { value: "4+", label: "years production experience" },
 ];
@@ -53,22 +63,22 @@ export const impactStats = [
 // ─── Working Focus ─────────────────────────────────────────────
 export const focusAreas = [
   {
-    label: "SHIP",
-    title: "Production-minded",
+    label: "RESEARCH",
+    title: "Explainable AI",
     description:
-      "From zero-downtime PostgreSQL on RDS to GitHub CI/CD with DevSecOps, I care about what keeps software dependable after launch.",
+      "Grounded LLM interfaces that tie natural-language explanations to computed optimization artifacts, schema verifiers, and provenance logs.",
   },
   {
-    label: "EXPLORE",
-    title: "Applied AI",
+    label: "BUILD",
+    title: "Applied AI systems",
     description:
-      "RAG, multi-LLM retrieval, vector search, CrewAI multi-agent systems — building LLM experiences that survive real usage, not just demos.",
+      "RAG pipelines, vector retrieval, local LLM inference with Ollama, and multi-agent coordination tested beyond prototypes.",
   },
   {
-    label: "CONNECT",
-    title: "Team multiplier",
+    label: "ENGINEER",
+    title: "Dependable software",
     description:
-      "Sprint planning for 5 engineers, mentoring 2–3 juniors, and turning lessons into reusable components and clear standards.",
+      "Over four years delivering backend APIs, zero-downtime PostgreSQL migrations, CI/CD automation, and code reviews.",
   },
 ];
 
@@ -112,13 +122,13 @@ export const featuredSocials = ["github", "linkedin"];
 // ─── Resume ────────────────────────────────────────────────────
 export const resume = {
   link: "https://drive.google.com/file/d/19Xjj5BK8paFgnI-HIOxWN8R1QvAg9L5f/view",
-  text: "Resume",
+  text: "CV",
 };
 
 // ─── About ─────────────────────────────────────────────────────
 export const AboutMe = [
-  "Software Engineer with 4+ years building production full-stack, backend, and AI-enabled systems end-to-end — including a production RAG platform with document ingestion, multi-LLM retrieval, vector search, caching, and Docker-based deployment. Pursuing an MSc in Artificial Intelligence at the University of Jyväskylä, Finland.",
-  "Skilled across Python, TypeScript, Go, Java, React/Next.js, LLM integration, vector search, and cloud infrastructure, with a track record of shipping reliable, scalable systems from backend architecture through to client-facing features. Core stack: Python, TypeScript, Go, Java, React, Next.js, Node.js, PostgreSQL, Redis, AWS (Lambda, RDS, SQS), Docker, RAG, LLMs, LangChain, Vector Search, TensorFlow.",
+  "MSc researcher in Artificial Intelligence at the University of Jyväskylä, Finland. My thesis in the Multiobjective Optimization Group focuses on a local-first, grounded LLM conversational interface for DESDEO's Explainable NIMBUS method.",
+  "Before graduate school, I spent over four years building production software and AI systems, including a RAG platform with document ingestion, ChromaDB vector search, multi-LLM integration, Redis caching, and Docker deployment. I also co-authored a Springer paper on class-imbalanced NLP.",
 ];
 
 // ─── Experience ────────────────────────────────────────────────

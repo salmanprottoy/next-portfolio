@@ -3,6 +3,7 @@
 // ═══════════════════════════════════════════════════════════════
 
 import {
+  contact,
   siteConfig,
   socialMedia,
   schemaSkills,
@@ -21,7 +22,7 @@ export const jsonLdSchema = {
   description: siteConfig.metaDescription,
   url: siteConfig.siteUrl,
   image: profileImageUrl,
-  sameAs: socialMedia.map((social) => social.link),
+  sameAs: [...socialMedia.map((social) => social.link), contact.orcid],
   knowsAbout: schemaSkills,
   alumniOf: [
     {

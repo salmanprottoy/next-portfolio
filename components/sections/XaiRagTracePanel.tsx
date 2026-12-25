@@ -25,33 +25,6 @@ interface TraceScenario {
 
 const SCENARIOS: TraceScenario[] = [
   {
-    id: "rag",
-    label: "RAG stack",
-    query: "How did Salman architect the production RAG platform?",
-    latency: "42ms · Redis cache",
-    chunks: [
-      {
-        source: "Brand Cloud · Production RAG",
-        score: 0.96,
-        snippet: "LangChain ingestion + ChromaDB vector search + multi-LLM routing",
-      },
-      {
-        source: "Deployment · Docker & Redis",
-        score: 0.91,
-        snippet: "Redis response caching packaged in repeatable Docker containers",
-      },
-    ],
-    attributions: [
-      { token: "LangChain", weight: 0.92, high: true },
-      { token: "ChromaDB", weight: 0.88, high: true },
-      { token: "Multi-LLM", weight: 0.81 },
-      { token: "Redis", weight: 0.74 },
-      { token: "Docker", weight: 0.68 },
-    ],
-    answer:
-      "Built an end-to-end document-QA platform using LangChain, ChromaDB vector retrieval, multi-LLM routing, Redis caching, and containerized Docker deployments.",
-  },
-  {
     id: "xai",
     label: "XAI thesis",
     query: "What is his current research in Explainable AI?",
@@ -77,6 +50,33 @@ const SCENARIOS: TraceScenario[] = [
     ],
     answer:
       "Building a grounded LLM conversational interface in Python/FastAPI for DESDEO's Explainable NIMBUS method, verified against KKT multipliers, trade-off matrices, and SHAP values.",
+  },
+  {
+    id: "rag",
+    label: "RAG stack",
+    query: "How did Salman architect the production RAG platform?",
+    latency: "42ms · Redis cache",
+    chunks: [
+      {
+        source: "Brand Cloud · Production RAG",
+        score: 0.96,
+        snippet: "LangChain ingestion + ChromaDB vector search + multi-LLM routing",
+      },
+      {
+        source: "Deployment · Docker & Redis",
+        score: 0.91,
+        snippet: "Redis response caching packaged in repeatable Docker containers",
+      },
+    ],
+    attributions: [
+      { token: "LangChain", weight: 0.92, high: true },
+      { token: "ChromaDB", weight: 0.88, high: true },
+      { token: "Multi-LLM", weight: 0.81 },
+      { token: "Redis", weight: 0.74 },
+      { token: "Docker", weight: 0.68 },
+    ],
+    answer:
+      "Built an end-to-end document-QA platform using LangChain, ChromaDB vector retrieval, multi-LLM routing, Redis caching, and containerized Docker deployments.",
   },
   {
     id: "systems",
