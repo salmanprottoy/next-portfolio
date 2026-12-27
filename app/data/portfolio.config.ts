@@ -155,15 +155,26 @@ export const Experience = [
     company: "W3 Engineers Limited · Dhaka, Bangladesh",
     date: "Nov 2021 — Aug 2023",
     summary:
-      "Built scalable Go and Node.js REST & GraphQL APIs and async AWS SQS data pipelines for a multi-tenant travel platform powering dozens of sites, migrated backend services from Django to Go, and developed Flask/MySQL scraping services and Vue.js/InfluxDB monitoring dashboards.",
-    highlights: ["Go & Node.js APIs", "Django → Go migration", "AWS SQS pipelines", "Vue.js & InfluxDB"],
+      "Built backend services and REST/GraphQL API endpoints in Go and Node.js for a multi-tenant travel platform powering dozens of websites, migrated services from Django to Go, built async AWS SQS data pipelines, integrated Amazon EFS on EC2, and built Vue.js/InfluxDB monitoring dashboards.",
+    highlights: ["Go & Node.js APIs", "Django → Go migration", "AWS SQS & EFS", "Vue.js & InfluxDB"],
     bullets: [
-      "Built scalable backend APIs, asynchronous data pipelines, and monitoring dashboards in Go, Python, Node.js, and Vue.js for multi-tenant and enterprise systems.",
-      "Designed and built a large share of the REST and GraphQL API endpoints in Go and Node.js powering dozens of domains on a multi-tenant travel platform.",
-      "Built asynchronous data ingestion pipelines on AWS with Amazon SQS to unify feeds from several external providers into a single structured schema.",
-      "Migrated backend services from Django to Go and ran regular performance tests to fix bottlenecks, improving API throughput and lowering response latency.",
-      "Integrated Amazon EFS storage on AWS EC2 and wrote database migration scripts for smooth schema transitions and faster file access.",
-      "Developed REST APIs with PostgreSQL and Swagger docs, Python Flask and MySQL data-scraping services, and Vue.js monitoring dashboards backed by InfluxDB.",
+      "Built backend services and REST/GraphQL API endpoints in Go and Node.js for a multi-tenant travel platform powering dozens of websites.",
+      "Migrated backend services from Django to Go and ran regular performance tests to locate bottlenecks, improve API throughput, and lower response latency.",
+      "Built asynchronous data pipelines on AWS with Amazon SQS that ingested and normalized feeds from multiple external providers into one unified schema.",
+      "Integrated Amazon EFS file storage on AWS EC2, wrote database migration scripts, and built Vue.js monitoring dashboards backed by InfluxDB.",
+    ],
+  },
+  {
+    jobTitle: "Undergraduate Teaching Assistant",
+    company: "American International University-Bangladesh · Dhaka, Bangladesh",
+    date: "May 2021 — Aug 2021",
+    summary:
+      "Guided ~80 students in Web Technologies labs, graded coursework, held one-on-one help sessions, and co-developed lesson plans and instructional materials with the course instructor.",
+    highlights: ["Web Technologies", "Labs & 1:1 Sessions (~80 students)", "Grading & Lesson Plans"],
+    bullets: [
+      "Guided about 80 students in labs and held one-on-one help sessions for the Web Technologies course.",
+      "Graded coursework and provided structured technical feedback.",
+      "Co-developed lesson plans and instructional materials with the course instructor.",
     ],
   },
 ];
@@ -175,14 +186,14 @@ export const Educations = [
     exam: "MSc Artificial Intelligence",
     year: "Aug 2025 — Jun 2027 (Expected)",
     detail:
-      "MSc Thesis: An LLM-based Conversational Interface for Explainable NIMBUS (DESDEO · XAI)",
+      "Coursework completed Dec 2026 · MSc Thesis (Multiobjective Optimization Group): An LLM-based Conversational Interface for Explainable NIMBUS (XNIMBUS / DESDEO).",
   },
   {
-    institution: "American International University-Bangladesh · Dhaka, Bangladesh",
+    institution: "American International University-Bangladesh (AIUB) · Dhaka, Bangladesh",
     exam: "BSc Computer Science & Engineering",
     year: "Jan 2018 — Sep 2021",
     detail:
-      "Vice Chancellor's Award · Springer-published BSc thesis on Bangla fake-news detection",
+      "Vice Chancellor's Award · Springer-published BSc thesis on Bangla fake-news detection (imbalance handling and model stacking).",
   },
 ];
 
@@ -199,11 +210,14 @@ export const Publications = [
   {
     title:
       "Approaches for Improving the Performance of Fake News Detection in Bangla: Imbalance Handling and Model Stacking",
-    venue: "ICFIR 2021, LNNS 437, Springer (2022)",
+    category: "Peer-reviewed (Category A4)",
+    venue: "ICFIR 2021, LNNS 437 · Springer (2022)",
     authors: "Hossain, M.M., Awosaf, Z., Prottoy, M.S.H., et al.",
+    citations: "17 Google Scholar citations",
     detail:
-      "50K-instance BanFakeNews dataset (97% majority skew) · 93.1% F1 with SMOTE vs 67.6% baseline; 79.1% with stacked generalization",
+      "Raised F1 from 67.6% baseline to 93.1% on the 50K-instance BanFakeNews dataset (97% majority-class skew) using SMOTE in Python and TensorFlow; stacked generalization reached 79.1%.",
     link: "https://link.springer.com/chapter/10.1007/978-981-19-2445-3_51",
+    codeUrl: "https://github.com/salmanprottoy/BSc-Thesis-Imbalance-Handling-and-Model-Stacking",
   },
 ];
 

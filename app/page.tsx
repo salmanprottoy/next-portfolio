@@ -8,6 +8,7 @@ import {
   BookOpen,
   ExternalLink,
   FileText,
+  Github,
   GraduationCap,
   Mail,
 } from "lucide-react";
@@ -21,6 +22,7 @@ import {
   Awards,
   Educations,
   Experience,
+  Languages,
   Publications,
   contact,
   heroConfig,
@@ -31,7 +33,24 @@ import {
 const coreStackGroups = [
   {
     label: "AI & ML",
-    items: ["RAG", "LangChain", "ChromaDB", "Multi-Agent (CrewAI)", "Ollama", "YOLO11", "XGBoost", "OWL/SPARQL", "XAI", "TensorFlow", "NLP"],
+    items: [
+      "RAG",
+      "LangGraph",
+      "LangChain",
+      "FastMCP",
+      "ChromaDB",
+      "Multi-Agent (CrewAI)",
+      "PyTorch",
+      "QLoRA / DPO",
+      "vLLM",
+      "Ollama",
+      "YOLO11",
+      "XGBoost",
+      "OWL/SPARQL",
+      "XAI",
+      "TensorFlow",
+      "NLP",
+    ],
   },
   {
     label: "Languages",
@@ -43,7 +62,19 @@ const coreStackGroups = [
   },
   {
     label: "Data & Cloud",
-    items: ["PostgreSQL / PostGIS", "Redis", "AWS (EC2, RDS, Lambda, SQS)", "Docker", "GitHub Actions", "CI/CD", "Pytest", "Jest"],
+    items: [
+      "PostgreSQL / pgvector / PostGIS",
+      "Redis",
+      "Kafka",
+      "AWS (EC2, RDS, Lambda, SQS)",
+      "Docker",
+      "Kubernetes / Helm",
+      "Terraform",
+      "OpenTelemetry",
+      "GitHub Actions",
+      "Pytest",
+      "Jest",
+    ],
   },
 ];
 
@@ -154,75 +185,114 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
+
+                {/* Languages */}
+                <div className="mt-8 border-t border-border pt-7">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-foreground">
+                    Languages
+                  </p>
+                  <ul className="mt-3 space-y-1.5 text-sm leading-relaxed">
+                    {Languages.map((lang) => (
+                      <li key={lang.name} className="flex flex-wrap items-baseline justify-between gap-2">
+                        <span className="font-medium text-foreground">{lang.name}</span>
+                        <span className="text-muted-foreground">{lang.level}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
               {/* RIGHT LEDGER (8 cols) */}
               <div className="min-[900px]:col-span-8">
                 {/* Academic Credentials & Publication FIRST */}
                 <div id="education" className="mb-10 grid gap-5 sm:grid-cols-2">
-                  <article className="flex flex-col justify-between border border-border bg-card p-6">
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="inline-flex h-9 w-9 items-center justify-center border border-border bg-muted/40 text-primary">
-                        <AccessibleIcon icon={GraduationCap} className="h-4 w-4" />
-                      </span>
-                      <span className="font-mono text-xs text-muted-foreground">Expected 2027</span>
-                    </div>
-                    <div className="mt-6">
-                      <h3 className="font-display text-lg font-bold tracking-tight text-foreground">
-                        {Educations[0].exam}
-                      </h3>
-                      <p className="mt-1 text-sm text-primary">{Educations[0].institution}</p>
-                      <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                        MSc Thesis:{" "}
-                        <span className="font-semibold text-foreground">An LLM-based Conversational Interface for Explainable NIMBUS (XAI / DESDEO)</span>.
-                      </p>
-                      <p className="mt-4 border-t border-border pt-3 font-mono text-xs text-muted-foreground">
-                        BSc Computer Science &amp; Engineering · AIUB (2021)
-                      </p>
-                    </div>
-                  </article>
+                  {Educations.map((edu) => (
+                    <article
+                      key={edu.exam}
+                      className="flex flex-col justify-between border border-border bg-card p-6"
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-border bg-muted/40 text-primary">
+                          <AccessibleIcon icon={GraduationCap} className="h-4 w-4" />
+                        </span>
+                        <span className="text-right font-mono text-xs text-muted-foreground">
+                          {edu.year}
+                        </span>
+                      </div>
+                      <div className="mt-6">
+                        <h3 className="font-display text-lg font-bold tracking-tight text-foreground">
+                          {edu.exam}
+                        </h3>
+                        <p className="mt-1 text-sm text-primary">{edu.institution}</p>
+                        <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                          {edu.detail}
+                        </p>
+                      </div>
+                    </article>
+                  ))}
 
                   {Publications.map((pub) => (
                     <article
                       key={pub.title}
-                      className="flex flex-col justify-between border border-border bg-card p-6"
+                      className="flex flex-col justify-between border border-border bg-card p-6 sm:col-span-2"
                     >
                       <div className="flex items-center justify-between gap-3">
-                        <span className="inline-flex h-9 w-9 items-center justify-center border border-border bg-accent/10 text-accent">
+                        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-border bg-accent/10 text-accent">
                           <AccessibleIcon icon={BookOpen} className="h-4 w-4" />
                         </span>
-                        <span className="font-mono text-xs text-muted-foreground">Springer · ICFIR</span>
+                        <span className="text-right font-mono text-xs text-muted-foreground">
+                          {pub.category} · {pub.venue}
+                        </span>
                       </div>
                       <div className="mt-6">
                         <h3 className="font-display text-lg font-bold leading-snug tracking-tight text-foreground">
-                          Bangla Fake-News Detection
+                          {pub.title}
                         </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                          Imbalance handling (SMOTE) and model stacking on the 50K BanFakeNews dataset.
+                        <p className="mt-1.5 font-mono text-xs text-primary">{pub.authors}</p>
+                        <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                          {pub.detail}
                         </p>
-                        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
-                          <span className="inline-flex items-center gap-1.5 font-mono text-xs text-primary">
-                            <AccessibleIcon icon={Award} className="h-3.5 w-3.5" />
-                            {Awards[0].title}
-                          </span>
-                          {pub.link && (
-                            <Link
-                              href={pub.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="focus-ring inline-flex min-h-11 items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.06em] text-primary transition-colors hover:text-accent"
-                            >
-                              <AccessibleIcon icon={ExternalLink} className="h-3.5 w-3.5" />
-                              Paper
-                            </Link>
-                          )}
+                        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
+                          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-primary">
+                              <AccessibleIcon icon={Award} className="h-3.5 w-3.5" />
+                              {Awards[0].title}
+                            </span>
+                            <span className="font-mono text-xs text-muted-foreground">
+                              {pub.citations}
+                            </span>
+                          </div>
+                          <div className="flex flex-wrap items-center gap-4">
+                            {pub.link && (
+                              <Link
+                                href={pub.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="focus-ring inline-flex min-h-11 items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.06em] text-primary transition-colors hover:text-accent"
+                              >
+                                <AccessibleIcon icon={ExternalLink} className="h-3.5 w-3.5" />
+                                Paper
+                              </Link>
+                            )}
+                            {pub.codeUrl && (
+                              <Link
+                                href={pub.codeUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="focus-ring inline-flex min-h-11 items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.06em] text-primary transition-colors hover:text-accent"
+                              >
+                                <AccessibleIcon icon={Github} className="h-3.5 w-3.5" />
+                                Code
+                              </Link>
+                            )}
+                          </div>
                         </div>
                       </div>
                     </article>
                   ))}
                 </div>
 
-                {/* Industry Experience Timeline (2021–2026) */}
+                {/* Experience Timeline (2021–2026) */}
                 <div className="divide-y divide-border border-y border-border">
                   {Experience.map((role, idx) => (
                     <article key={`${role.jobTitle}-${role.date}`} className="py-6">

@@ -32,7 +32,7 @@ export const Projects: Project[] = [
     title: "Bangla Fake-News Detection",
     eyebrow: "Published research · Springer ICFIR 2021",
     description:
-      "Co-authored Springer study on the 50K-instance BanFakeNews dataset (97% class skew). Raised F1 from 67.6% baseline to 93.1% with SMOTE and reached 79.1% with stacked generalization. Received the Vice Chancellor's Award at AIUB.",
+      "Co-authored Springer study on the 50K-instance BanFakeNews dataset (97% class skew). Raised F1 from 67.6% baseline to 93.1% with SMOTE and reached 79.1% with stacked generalization (17 Google Scholar citations). Received the Vice Chancellor's Award at AIUB.",
     tags: ["Python", "NLP", "TensorFlow", "Model Stacking", "SMOTE"],
     kind: "research",
     metric: "93.1%",

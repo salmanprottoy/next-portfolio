@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { impactStats, Experience, Educations, Skills } from "./portfolio.config";
+import { impactStats, Experience, Educations, Publications, Languages, Skills } from "./portfolio.config";
 import { Projects } from "./projects";
 
 describe("portfolio data contract — seam: public exports from app/data/*", () => {
@@ -52,12 +52,35 @@ describe("portfolio data contract — seam: public exports from app/data/*", () 
     expect(picky!.sourceUrl).toBe("https://github.com/khawajaawais1/picky-berry-assistant");
   });
 
-  it("Experience has 2 consolidated roles in chronological order Sep 2023—Jun 2026 first", () => {
-    expect(Experience).toHaveLength(2);
+  it("Experience has 3 roles in reverse-chronological order including Teaching Assistant", () => {
+    expect(Experience).toHaveLength(3);
     expect(Experience[0].date).toBe("Sep 2023 — Jun 2026");
     expect(Experience[0].company).toContain("Brand Cloud");
     expect(Experience[1].date).toBe("Nov 2021 — Aug 2023");
     expect(Experience[1].company).toContain("W3 Engineers");
+    expect(Experience[2].date).toBe("May 2021 — Aug 2021");
+    expect(Experience[2].jobTitle).toBe("Undergraduate Teaching Assistant");
+    expect(Experience[2].company).toContain("American International University-Bangladesh");
+  });
+
+  it("Educations has both MSc and BSc entries", () => {
+    expect(Educations).toHaveLength(2);
+    expect(Educations[0].exam).toBe("MSc Artificial Intelligence");
+    expect(Educations[0].institution).toContain("University of Jyväskylä");
+    expect(Educations[0].detail).toContain("Coursework completed Dec 2026");
+    expect(Educations[1].exam).toBe("BSc Computer Science & Engineering");
+    expect(Educations[1].institution).toContain("American International University-Bangladesh");
+  });
+
+  it("Publications and Languages match TENK academic CV details", () => {
+    expect(Publications[0].codeUrl).toBe(
+      "https://github.com/salmanprottoy/BSc-Thesis-Imbalance-Handling-and-Model-Stacking",
+    );
+    expect(Publications[0].citations).toContain("17");
+    expect(Publications[0].category).toContain("A4");
+
+    const languageNames = Languages.map((l) => l.name);
+    expect(languageNames).toEqual(expect.arrayContaining(["English", "Finnish"]));
   });
 
   it("Skills expose AI/ML seam with Vector Search and Multi-Agent Systems", () => {
