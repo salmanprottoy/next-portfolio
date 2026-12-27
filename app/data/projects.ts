@@ -40,15 +40,37 @@ export const Projects: Project[] = [
     sourceUrl: "https://link.springer.com/chapter/10.1007/978-981-19-2445-3_51",
   },
   {
-    title: "Forest Fire Management Multi-Agent System",
-    eyebrow: "Multi-Agent Systems · 2026",
+    title: "Kestrel: Eval-First Agentic RAG & MCP Platform",
+    eyebrow: "Open-Source AI · Apache-2.0",
     description:
-      "Multi-agent coordination system for forest fire detection, monitoring, and response workflows built with JADE, Java, Python, CrewAI, and local LLM inference via Ollama.",
-    tags: ["JADE", "Java", "Python", "CrewAI", "Ollama", "Multi-Agent"],
+      "Self-hostable corrective LangGraph RAG and FastMCP platform over a single PostgreSQL 17 store with pgvector halfvec HNSW, TSVECTOR GIN, and SQL RRF. Cut HNSW index size by 49.92% with zero sequential scans on 10,200 rows, reaching 100% abstention across 54 cases and zero PII leaks across 22 OpenTelemetry traces, with four-layer CI gates, a kind-verified Helm chart, and validated AWS Terraform modules.",
+    tags: ["Python", "FastAPI", "LangGraph", "FastMCP", "PostgreSQL 17", "pgvector", "OpenTelemetry", "Next.js 15"],
     kind: "ai",
-    metric: "JADE",
-    metricLabel: "agents",
-    sourceUrl: "https://github.com/mushfiqulIslam/ForestFireMAS",
+    metric: "3.12 ms",
+    metricLabel: "p95 hybrid RRF",
+    sourceUrl: "https://github.com/salmanprottoy/kestrel",
+  },
+  {
+    title: "Stratum: Multi-Tenant Ingestion & Hybrid Search Backend",
+    eyebrow: "Distributed Systems · Apache-2.0",
+    description:
+      "Event-driven backend pairing a Go ingest API and Python AI worker with PostgreSQL pgvector halfvec, a transactional outbox (FOR UPDATE SKIP LOCKED), Kafka or Azure Service Bus, SHA-256 tenant isolation, claim-token worker fencing, and an external stale-lease sweeper. Verified on kind and KEDA across a 42,559-iteration k6 spike (0.00% errors) with multi-arch Trivy-scanned GHCR images.",
+    tags: ["Go", "Python", "PostgreSQL", "pgvector", "Kafka", "Kubernetes", "KEDA", "Terraform"],
+    kind: "platform",
+    metric: "90.0%",
+    metricLabel: "Hit@1 · 0% err",
+    sourceUrl: "https://github.com/salmanprottoy/stratum",
+  },
+  {
+    title: "BabelGate: Multilingual LLM Post-Training & Serving Harness",
+    eyebrow: "LLM Evaluation & Serving · Apache-2.0",
+    description:
+      "Evidence-gated multilingual (en/fi/bn) QLoRA SFT, DPO, and vLLM serving harness enforcing sequential Gate 0 to Gate 3 checks and an artifact-driven model card CI drift check. Measured 5.91x vs 1.41x Bangla tokenizer fertility (Qwen3-8B vs Gemma-3-4B-it) and ran pilot L4 GPU SFT/DPO and vLLM sweeps where native FP8 reached 407.63 tok/s and cut p95 inter-token latency by 40.0%.",
+    tags: ["Python", "PyTorch", "QLoRA", "DPO", "vLLM", "lm-eval", "safetensors", "Helm"],
+    kind: "research",
+    metric: "1.66x",
+    metricLabel: "FP8 vLLM L4",
+    sourceUrl: "https://github.com/salmanprottoy/babelgate",
   },
   {
     title: "Picky: Berry-Picking Assistant",
@@ -60,6 +82,17 @@ export const Projects: Project[] = [
     metric: "YOLO11 + XGBoost",
     metricLabel: "AI + PostGIS",
     sourceUrl: "https://github.com/khawajaawais1/picky-berry-assistant",
+  },
+  {
+    title: "Forest Fire Management Multi-Agent System",
+    eyebrow: "Multi-Agent Systems · 2026",
+    description:
+      "Multi-agent coordination system for forest fire detection, monitoring, and response workflows built with JADE, Java, Python, CrewAI, and local LLM inference via Ollama.",
+    tags: ["JADE", "Java", "Python", "CrewAI", "Ollama", "Multi-Agent"],
+    kind: "ai",
+    metric: "JADE",
+    metricLabel: "agents",
+    sourceUrl: "https://github.com/mushfiqulIslam/ForestFireMAS",
   },
   {
     title: "Production RAG platform",

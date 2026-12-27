@@ -17,12 +17,27 @@ describe("portfolio data contract — seam: public exports from app/data/*", () 
     expect(values).not.toContain("3+");
   });
 
-  it("Projects has 6 entries led by research, RAG uses Multi-LLM, and public repos have sourceUrls", () => {
-    expect(Projects).toHaveLength(6);
+  it("Projects has 9 entries led by research, includes Kestrel/Stratum/BabelGate, RAG uses Multi-LLM, and public repos have sourceUrls", () => {
+    expect(Projects).toHaveLength(9);
     expect(Projects[0].kind).toBe("research");
     expect(Projects[0].sourceUrl).toBe("https://github.com/salmanprottoy/DESDEO");
     expect(Projects[1].kind).toBe("research");
     expect(Projects[1].sourceUrl).toBe("https://link.springer.com/chapter/10.1007/978-981-19-2445-3_51");
+
+    const kestrel = Projects.find((p) => p.title.includes("Kestrel"));
+    expect(kestrel).toBeDefined();
+    expect(kestrel!.sourceUrl).toBe("https://github.com/salmanprottoy/kestrel");
+    expect(kestrel!.metric).toBe("3.12 ms");
+
+    const stratum = Projects.find((p) => p.title.includes("Stratum"));
+    expect(stratum).toBeDefined();
+    expect(stratum!.sourceUrl).toBe("https://github.com/salmanprottoy/stratum");
+    expect(stratum!.metric).toBe("90.0%");
+
+    const babelgate = Projects.find((p) => p.title.includes("BabelGate"));
+    expect(babelgate).toBeDefined();
+    expect(babelgate!.sourceUrl).toBe("https://github.com/salmanprottoy/babelgate");
+    expect(babelgate!.metric).toBe("1.66x");
 
     const rag = Projects.find((p) => p.title === "Production RAG platform");
     expect(rag).toBeDefined();
